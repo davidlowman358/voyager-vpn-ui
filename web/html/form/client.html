@@ -32,7 +32,7 @@
                 <template slot="title">
                     <span>{{ i18n "reset" }}</span>
                 </template>
-                Username
+                用户名
                 <a-icon
                     @click="client.id = RandomUtil.randomLowerAndNum(8)"
                     type="sync"
@@ -59,11 +59,11 @@
                         to keep using the email, which is what accounts created before
                         this field do. It must be unique within this inbound and cannot
                         contain a colon.
-                        <b>Setting one on an existing account revokes its email:</b> the
+                        <b>对已有账号设置此项后，其邮箱登录将失效：</b> the
                         account then logs in only under this username, so every device
                         already using it gets 407 until you hand out the new link.</span>
                 </template>
-                Username
+                用户名
                 <a-icon
                     @click="client.username = RandomUtil.randomLowerAndNum(8)"
                     type="sync"
@@ -83,7 +83,7 @@
                 <template slot="title">
                     <span>{{ i18n "reset" }}</span>
                 </template>
-                Secret
+                密钥
                 <a-icon
                     @click="client.secret = RandomUtil.randomSeq(32, { type: 'hex' })"
                     type="sync"
@@ -122,7 +122,7 @@
                 <template slot="title">
                     <span>{{ i18n "reset" }}</span>
                 </template>
-                Auth Password
+                认证密码
                 <a-icon
                     @click="client.auth = RandomUtil.randomSeq(10)"
                     type="sync"
@@ -169,7 +169,7 @@
                 <template slot="title">
                     <span>{{ i18n "pages.inbounds.subscriptionDesc" }}</span>
                 </template>
-                Subscription
+                订阅
                 <a-icon
                     @click="client.subId = RandomUtil.randomLowerAndNum(16)"
                     type="sync"
@@ -184,7 +184,7 @@
                 <template slot="title">
                     <span>{{ i18n "pages.inbounds.telegramDesc" }}</span>
                 </template>
-                Telegram ChatID
+                Telegram 聊天 ID
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -344,7 +344,7 @@
             value="client._expiryTime"
             v-model="client._expiryTime"
         ></a-persian-datepicker>
-        <a-tag color="red" v-if="isEdit && isExpiry">Expired</a-tag>
+        <a-tag color="red" v-if="isEdit && isExpiry">已过期</a-tag>
     </a-form-item>
     <a-form-item v-if="client.expiryTime != 0">
         <template slot="label">
@@ -403,7 +403,7 @@
          however they are stored. External Proxy is genuinely per account: it only
          picks which relay endpoint this account's links advertise. -->
     <template v-if="inbound.protocol === Protocols.MTPROTO">
-        <div class="bo-if-sub">MTProto Proxy</div>
+        <div class="bo-if-sub">MTProto 代理</div>
 
         <a-form-item>
             <template slot="label">
@@ -414,7 +414,7 @@
                         itself is unchanged. Set here it REPLACES the inbound's own
                         External Proxy for this account; leave it off to use that.
                     </template>
-                    External Proxy
+                    外部代理
                     <a-icon type="question-circle"></a-icon>
                 </a-tooltip>
             </template>
