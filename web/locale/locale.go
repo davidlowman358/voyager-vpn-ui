@@ -154,7 +154,7 @@ func LocalizerMiddleware() gin.HandlerFunc {
 		if cookie, err := c.Request.Cookie("lang"); err == nil {
 			lang = cookie.Value
 		} else {
-			lang = c.GetHeader("Accept-Language")
+			lang = "zh-CN"
 		}
 
 		LocalizerWeb = i18n.NewLocalizer(i18nBundle, lang)
