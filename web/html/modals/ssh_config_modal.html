@@ -4,29 +4,29 @@
   <a-spin :spinning="sshConfigModal.loading">
     <div v-if="!sshConfigModal.loading && sshConfigModal.configs.length === 0"
       :style="{ color: '#888', textAlign: 'center', padding: '24px' }">
-      No SSH configuration is available for this account yet.
+      此账号暂无可用的 SSH 配置。
     </div>
     <div v-for="(cfg, index) in sshConfigModal.configs" :key="index" class="ssh-cfg-item">
       <div class="ssh-cfg-head">
-        <b>SSH Config</b>
+        <b>SSH 配置</b>
         <a-tag v-if="cfg.remark" color="blue" :style="{ marginInlineStart: '8px' }">[[ cfg.remark ]]</a-tag>
       </div>
       <div class="ssh-cfg-body">
         <div class="ssh-cfg-text">
-          <div v-if="cfg.link" :style="{ color: '#888', fontSize: '12px', marginBottom: '4px' }">Share link (scan or import)</div>
+          <div v-if="cfg.link" :style="{ color: '#888', fontSize: '12px', marginBottom: '4px' }">分享链接（扫码或导入）</div>
           <a-input v-if="cfg.link" :value="cfg.link" read-only
             :style="{ fontFamily: 'monospace', fontSize: '12px', marginBottom: '12px' }">
             <a-icon v-if="cfg.link" slot="addonAfter" type="copy" :style="{ cursor: 'pointer' }" @click="copy(cfg.link)"></a-icon>
           </a-input>
-          <div :style="{ color: '#888', fontSize: '12px', marginBottom: '4px' }">Connection details</div>
+          <div :style="{ color: '#888', fontSize: '12px', marginBottom: '4px' }">连接信息</div>
           <a-textarea :value="cfg.plain" read-only :auto-size="{ minRows: 4, maxRows: 12 }"
             :style="{ fontFamily: 'monospace', fontSize: '12px' }"></a-textarea>
           <a-space :style="{ marginTop: '8px' }">
             <a-button size="small" @click="copy(cfg.plain)">
-              <a-icon type="copy"></a-icon> Copy
+              <a-icon type="copy"></a-icon> 复制
             </a-button>
             <a-button size="small" @click="download(cfg, 'plain')">
-              <a-icon type="download"></a-icon> Download
+              <a-icon type="download"></a-icon> 下载
             </a-button>
           </a-space>
 
@@ -35,10 +35,10 @@
             :style="{ fontFamily: 'monospace', fontSize: '12px' }"></a-textarea>
           <a-space :style="{ marginTop: '8px' }">
             <a-button size="small" @click="copy(cfg.singbox)">
-              <a-icon type="copy"></a-icon> Copy
+              <a-icon type="copy"></a-icon> 复制
             </a-button>
             <a-button size="small" @click="download(cfg, 'singbox')">
-              <a-icon type="download"></a-icon> Download
+              <a-icon type="download"></a-icon> 下载
             </a-button>
           </a-space>
         </div>
