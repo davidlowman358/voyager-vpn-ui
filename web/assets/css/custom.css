@@ -1,5 +1,5 @@
 :root {
-  --color-primary-100:#008771;
+  --color-primary-100:#7c3aed;
   --dark-color-background:#0a1222;
   --dark-color-surface-100:#151f31;
   --dark-color-surface-200:#222d42;
@@ -104,7 +104,7 @@ html[data-theme='ultra-dark'] {
   --dark-color-stroke:#202025;
   --dark-color-tag-green-bg:17, 36, 33;
   --dark-color-tag-green-border:29, 95, 77;
-  --dark-color-tag-green-color:#59cbac;
+  --dark-color-tag-green-color:#a78bfa;
   --dark-color-tag-purple-bg:#241121;
   --dark-color-tag-purple-border:#5a2969;
   --dark-color-tag-purple-color:#d686ca;
@@ -413,7 +413,7 @@ style attribute {
 
 .ant-menu:not(.ant-menu-horizontal) .ant-menu-item-selected {
   background-color:#006655!important;
-  background-image:linear-gradient(270deg,#fff0 30%,#009980,#fff0 100%);
+  background-image:linear-gradient(270deg,#fff0 30%,#7c3aed,#fff0 100%);
   background-repeat:no-repeat;
   animation:ma-bg-move linear 6.6s infinite;
   color:#fff;
