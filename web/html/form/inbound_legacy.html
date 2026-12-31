@@ -76,7 +76,7 @@
                         IKE port (UDP), standard 500. Custom clients can use a
                         different port; each inbound may use its own.
                     </template>
-                    Port
+                    端口
                     <a-icon type="question-circle"></a-icon>
                 </a-tooltip>
             </template>
@@ -94,7 +94,7 @@
                         NAT-Traversal port (UDP), standard 4500. Used once a NAT is
                         detected between client and server.
                     </template>
-                    NAT-T Port
+                    NAT-T 端口
                     <a-icon type="question-circle"></a-icon>
                 </a-tooltip>
             </template>
@@ -118,12 +118,12 @@
     >
         <template slot="label">
             <a-tooltip v-if="inbound.protocol === 'l2tp'">
-                <template slot="title">Most clients use port 1701</template>
+                <template slot="title">大多数客户端使用 1701 端口</template>
                 {{ i18n "pages.inbounds.port" }}
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
             <a-tooltip v-else-if="inbound.protocol === 'pptp'">
-                <template slot="title">Most clients use port 1723</template>
+                <template slot="title">大多数客户端使用 1723 端口</template>
                 {{ i18n "pages.inbounds.port" }}
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
@@ -177,7 +177,7 @@
                         same port number. Off (default): they share one port. On:
                         give TCP its own port.
                     </template>
-                    Separate Ports
+                    分离端口
                     <a-icon type="question-circle"></a-icon>
                 </a-tooltip>
             </template>
@@ -203,7 +203,7 @@
                     placeholder="1194"
                     :style="{ width: '90px' }"
                 ></a-input>
-                <span v-else :style="{ color: '#888' }">Disabled</span>
+                <span v-else :style="{ color: '#888' }">已禁用</span>
             </a-space>
         </a-form-item>
         <a-form-item
@@ -226,7 +226,7 @@
                     placeholder="1194"
                     :style="{ width: '90px' }"
                 ></a-input>
-                <span v-else :style="{ color: '#888' }">Disabled</span>
+                <span v-else :style="{ color: '#888' }">已禁用</span>
             </a-space>
         </a-form-item>
     </template>
@@ -441,7 +441,7 @@
                     behind one NAT share one IP and count as one, so this caps
                     addresses, not devices.
                 </template>
-                IP Limit
+                IP 限制
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -466,7 +466,7 @@
                     account's oldest IP (all of its connections). Applies to every
                     account on this inbound.
                 </template>
-                IP Limit Strategy
+                IP 超限策略
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -474,8 +474,8 @@
             v-model="dbInbound.ipLimitStrategy"
             button-style="solid"
         >
-            <a-radio-button value="accept">Accept</a-radio-button>
-            <a-radio-button value="reject">Reject</a-radio-button>
+            <a-radio-button value="accept">接受</a-radio-button>
+            <a-radio-button value="reject">拒绝</a-radio-button>
         </a-radio-group>
     </a-form-item>
 
