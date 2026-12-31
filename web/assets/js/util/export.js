@@ -551,7 +551,7 @@ const AccountExport = {
 
   pdf(cards, filename) {
     if (!window.jspdf || !window.jspdf.jsPDF) {
-      alert('PDF library not loaded');
+      alert('PDF 组件未加载');
       return;
     }
     const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
