@@ -32,7 +32,7 @@
             <!-- Hardcoded English, like the section names and the per-protocol forms:
                  an en_US-only i18n key blanks the label in the other 12 locales
                  (web/i18n_toml_test.go enforces that with a parity ratchet). -->
-            <span class="bo-if-why ok" v-else-if="isEdit">Nothing is blocking this.</span>
+            <span class="bo-if-why ok" v-else-if="isEdit">当前没有任何阻断项。</span>
             <span class="bo-if-btns">
                 <a-button @click="inModal.close()">{{ i18n "close" }}</a-button>
                 <a-button
