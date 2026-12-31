@@ -12,8 +12,8 @@
         <table width="100%">
             <tr class="client-table-header">
                 <th>{{ i18n "pages.inbounds.email" }}</th>
-                <th>Username</th>
-                <th>Password</th>
+                <th>用户名</th>
+                <th>密码</th>
             </tr>
             <tr v-for="(client, index) in inbound.settings.naives"
                 :class="index % 2 == 1 ? 'client-table-odd-row' : ''">
@@ -56,7 +56,7 @@
                     some networks throttle or block UDP/443 outright. Serving both lets a
                     client pick and fall back on its own.
                 </template>
-                Network
+                网络
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -67,11 +67,11 @@
         >
             <a-select-option value="tcp">TCP (HTTP/2)</a-select-option>
             <a-select-option value="udp">UDP (HTTP/3)</a-select-option>
-            <a-select-option value="tcp,udp">TCP,UDP (both)</a-select-option>
+            <a-select-option value="tcp,udp">TCP,UDP（两者）</a-select-option>
         </a-select>
     </a-form-item>
 
-    <div class="bo-if-sub">Masquerade</div>
+    <div class="bo-if-sub">伪装</div>
 
     <a-form-item>
         <template slot="label">
@@ -83,7 +83,7 @@
                     and the one to pick if you have a site to point at. Fixed String
                     returns one canned body for every path.
                 </template>
-                Type
+                类型
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -92,10 +92,10 @@
             :style="{ width: '190px' }"
             :dropdown-class-name="themeSwitcher.currentTheme"
         >
-            <a-select-option value="404">404 Not Found</a-select-option>
-            <a-select-option value="file">Static Files</a-select-option>
-            <a-select-option value="proxy">Reverse Proxy</a-select-option>
-            <a-select-option value="string">Fixed String</a-select-option>
+            <a-select-option value="404">404 未找到</a-select-option>
+            <a-select-option value="file">静态文件</a-select-option>
+            <a-select-option value="proxy">反向代理</a-select-option>
+            <a-select-option value="string">固定字符串</a-select-option>
         </a-select>
     </a-form-item>
 
@@ -108,7 +108,7 @@
                     website does. Everything in the directory is publicly readable, so do
                     not point it at anything you would not publish.
                 </template>
-                Directory
+                目录
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -128,7 +128,7 @@
                     live from it. Requests are made from this server, so its address is
                     what the upstream site sees.
                 </template>
-                Upstream URL
+                上游地址
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -146,7 +146,7 @@
                     as a quick placeholder, weak as camouflage: a host that answers every
                     URL with identical bytes is easy to spot.
                 </template>
-                Response Body
+                响应内容
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
