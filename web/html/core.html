@@ -22,7 +22,7 @@
                 <a-col v-if="provisioned">
                   <a-space>
                     <a-button type="primary" @click="restartAll">
-                      <a-icon type="reload"></a-icon>Restart All Cores
+                      <a-icon type="reload"></a-icon>重启所有内核
                     </a-button>
                     <a-button @click="loadStatus(true)">
                       <a-icon type="reload"></a-icon>{{ i18n "pages.core.refresh" }}
@@ -365,7 +365,7 @@
     <div class="term term--setup">
       <div class="term-bar">
         <a-icon type="code" class="term-bar-icon"></a-icon>
-        <span class="term-bar-title">vpn-ui · [[ consoleLabel() ]]</span>
+        <span class="term-bar-title">航海家 · [[ consoleLabel() ]]</span>
         <span class="term-count" v-if="provisionResult.length">[[ okCount() ]]/[[ provisionResult.length ]]</span>
       </div>
       <div class="term-progress">
@@ -472,7 +472,7 @@
     <div :style="{ textAlign: 'right', marginBottom: '8px' }">
       <a-space>
         <a-button size="small" :disabled="!logsContent" @click="downloadLogs">
-          <a-icon type="download"></a-icon>Download
+          <a-icon type="download"></a-icon>下载
         </a-button>
         <a-button size="small" :loading="logsLoading" @click="loadLogs(logsCore)">
           <a-icon type="reload"></a-icon>{{ i18n "pages.core.refresh" }}
