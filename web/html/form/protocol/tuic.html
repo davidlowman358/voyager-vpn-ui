@@ -10,7 +10,7 @@
             <tr class="client-table-header">
                 <th>{{ i18n "pages.inbounds.email" }}</th>
                 <th>UUID</th>
-                <th>Password</th>
+                <th>密码</th>
             </tr>
             <tr v-for="(client, index) in inbound.settings.tuics"
                 :class="index % 2 == 1 ? 'client-table-odd-row' : ''">
@@ -51,7 +51,7 @@
                     older and gentler, useful mainly when BBR crowds out other traffic on
                     a small link.
                 </template>
-                Congestion Control
+                拥塞控制
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -75,7 +75,7 @@
                     peer from holding QUIC state open. Raise it only if clients on a very
                     slow path are being disconnected before they finish authenticating.
                 </template>
-                Auth Timeout
+                认证超时
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -85,7 +85,7 @@
             :max="600"
             :style="{ width: '110px' }"
         ></a-input-number>
-        <span :style="{ marginLeft: '8px', color: '#888' }">seconds</span>
+        <span :style="{ marginLeft: '8px', color: '#888' }">秒</span>
     </a-form-item>
 
     <a-form-item>
@@ -97,7 +97,7 @@
                     lobby or a voice call; too high just holds memory for sessions nobody
                     is using.
                 </template>
-                UDP Timeout
+                UDP 超时
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -107,7 +107,7 @@
             :max="3600"
             :style="{ width: '110px' }"
         ></a-input-number>
-        <span :style="{ marginLeft: '8px', color: '#888' }">seconds</span>
+        <span :style="{ marginLeft: '8px', color: '#888' }">秒</span>
     </a-form-item>
 
     <a-form-item>
@@ -119,7 +119,7 @@
                     silently go dead. Lower is more robust behind aggressive NAT and costs
                     a little more battery and traffic.
                 </template>
-                Heartbeat
+                心跳
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -129,7 +129,7 @@
             :max="600"
             :style="{ width: '110px' }"
         ></a-input-number>
-        <span :style="{ marginLeft: '8px', color: '#888' }">seconds</span>
+        <span :style="{ marginLeft: '8px', color: '#888' }">秒</span>
     </a-form-item>
 
     <a-form-item>
@@ -142,7 +142,7 @@
                     for a censor to match on. Off is the right default; turn it on only
                     where the latency matters more than either risk.
                 </template>
-                0-RTT Handshake
+                0-RTT 握手
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
