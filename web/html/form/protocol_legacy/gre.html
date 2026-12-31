@@ -18,7 +18,7 @@
                     Auto-managed contiguous block. Grows automatically as
                     clients are added.
                 </template>
-                IP Range
+                IP 地址段
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -32,7 +32,7 @@
             ></a-input>
         </template>
         <span v-else :style="{ color: '#888' }">
-            Assigned automatically on save
+            保存时自动分配
         </span>
     </a-form-item>
     <a-form-item>
@@ -54,13 +54,13 @@
             :max="1500"
             style="width: 110px"
         ></a-input-number>
-        <span :style="{ marginLeft: '8px', color: '#888' }">0 = kernel default</span>
+        <span :style="{ marginLeft: '8px', color: '#888' }">0 = 内核默认</span>
     </a-form-item>
     <a-form-item>
         <template slot="label">
             <a-tooltip>
                 <template slot="title">
-                    Outer TTL of the encapsulated packets.
+                    封装数据包的外层 TTL。
                 </template>
                 TTL
                 <a-icon type="question-circle"></a-icon>
@@ -85,7 +85,7 @@
                     10 = ten peers (default); lower it for better pool capacity. 0 = the
                     maximum, 64 peers, which fits only ~3 accounts per /24.
                 </template>
-                User Limit
+                设备数限制
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -94,15 +94,15 @@
             @change="inbound.settings.userLimit = Math.max(0, Math.min(64, Math.floor($event || 0)))"
             :min="0" :max="64" :step="1" :precision="0" style="width: 90px"
         ></a-input-number>
-        <span :style="{ marginLeft: '8px', color: '#888' }">peer routers</span>
+        <span :style="{ marginLeft: '8px', color: '#888' }">对端路由器</span>
     </a-form-item>
     <a-form-item>
         <template slot="label">
             <a-tooltip>
                 <template slot="title">
-                    Allow connected clients to reach each other
+                    允许已连接客户端互相访问
                 </template>
-                Client to Client
+                客户端互访
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -115,9 +115,9 @@
         <template slot="label">
             <a-tooltip>
                 <template slot="title">
-                    Also reach clients of other inbounds (both inbounds must enable this)
+                    同时允许访问其他入站的客户端（双方入站均需开启）
                 </template>
-                Cross Inbound
+                跨入站互访
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -151,7 +151,7 @@
                     The pre-shared key the router must present. Generated for you; change
                     it if you prefer your own.
                 </template>
-                IPsec PSK
+                IPsec 预共享密钥
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -166,7 +166,7 @@
                     router still configured for plain GRE stops working. Leave it on while
                     migrating existing customers over.
                 </template>
-                Allow Unencrypted
+                允许未加密
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -190,20 +190,20 @@
                     because UDP-wrapped traffic carries nothing the server can learn a
                     changing address from.
                 </template>
-                FOU
+                FOU 封装
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
         <a-switch v-model="inbound.settings.fouEnable"></a-switch>
-        <span :style="{ marginLeft: '8px', color: '#888' }">UDP encapsulation</span>
+        <span :style="{ marginLeft: '8px', color: '#888' }">UDP 封装</span>
     </a-form-item>
     <a-form-item v-if="inbound.settings.fouEnable">
         <template slot="label">
             <a-tooltip>
                 <template slot="title">
-                    UDP port the FOU listener binds. Must match encap-dport on the peer.
+                    FOU 监听绑定的 UDP 端口，必须与对端的 encap-dport 一致。
                 </template>
-                FOU Port
+                FOU 端口
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
