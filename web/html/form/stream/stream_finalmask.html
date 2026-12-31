@@ -26,7 +26,7 @@
       :wrapper-col="{ md: {span:14} }"
     >
       <a-divider :style="{ margin: '0' }">
-        TCP Mask [[ index + 1 ]]
+        TCP 掩码 [[ index + 1 ]]
         <a-icon
           type="delete"
           @click="() => inbound.stream.delTcpMask(index)"
@@ -39,8 +39,8 @@
           @change="(type) => { mask.settings = mask._getDefaultSettings(type, {}); }"
           :dropdown-class-name="themeSwitcher.currentTheme"
         >
-          <a-select-option value="fragment">Fragment</a-select-option>
-          <a-select-option value="header-custom">Header Custom</a-select-option>
+          <a-select-option value="fragment">分片</a-select-option>
+          <a-select-option value="header-custom">自定义头部</a-select-option>
           <a-select-option value="sudoku">Sudoku</a-select-option>
         </a-select>
       </a-form-item>
@@ -103,7 +103,7 @@
         </a-form-item>
         <template v-for="(group, gi) in mask.settings.clients" :key="'cg'+gi">
           <a-divider :style="{ margin: '0' }">
-            Clients Group [[ gi + 1 ]]
+            客户端组 [[ gi + 1 ]]
             <a-icon
               type="delete"
               @click="mask.settings.clients.splice(gi, 1)"
@@ -114,9 +114,9 @@
             <a-form-item label='{{ i18n "pages.xray.outbound.type" }}'>
               <a-select v-model="item.type" :dropdown-class-name="themeSwitcher.currentTheme"
                 @change="t => { if(t === 'base64') item.packet = RandomUtil.randomBase64(); else if(t === 'array') { item.rand = 0; item.packet = []; } else { item.packet = ''; } }">
-                <a-select-option value="array">Array</a-select-option>
-                <a-select-option value="str">String</a-select-option>
-                <a-select-option value="hex">Hex</a-select-option>
+                <a-select-option value="array">数组</a-select-option>
+                <a-select-option value="str">字符串</a-select-option>
+                <a-select-option value="hex">十六进制</a-select-option>
                 <a-select-option value="base64">Base64</a-select-option>
               </a-select>
             </a-form-item>
@@ -152,7 +152,7 @@
         </a-form-item>
         <template v-for="(group, gi) in mask.settings.servers" :key="'sg'+gi">
           <a-divider :style="{ margin: '0' }">
-            Servers Group [[ gi + 1 ]]
+            服务器组 [[ gi + 1 ]]
             <a-icon
               type="delete"
               @click="mask.settings.servers.splice(gi, 1)"
@@ -163,9 +163,9 @@
             <a-form-item label='{{ i18n "pages.xray.outbound.type" }}'>
               <a-select v-model="item.type" :dropdown-class-name="themeSwitcher.currentTheme"
                 @change="t => { if(t === 'base64') item.packet = RandomUtil.randomBase64(); else if(t === 'array') { item.rand = 0; item.packet = []; } else { item.packet = ''; } }">
-                <a-select-option value="array">Array</a-select-option>
-                <a-select-option value="str">String</a-select-option>
-                <a-select-option value="hex">Hex</a-select-option>
+                <a-select-option value="array">数组</a-select-option>
+                <a-select-option value="str">字符串</a-select-option>
+                <a-select-option value="hex">十六进制</a-select-option>
                 <a-select-option value="base64">Base64</a-select-option>
               </a-select>
             </a-form-item>
@@ -215,7 +215,7 @@
       :wrapper-col="{ md: {span:14} }"
     >
       <a-divider :style="{ margin: '0' }">
-        UDP Mask [[ index + 1 ]]
+        UDP 掩码 [[ index + 1 ]]
         <a-icon
           type="delete"
           @click="() => inbound.stream.delUdpMask(index)"
@@ -254,7 +254,7 @@
             >
             <a-select-option value="xdns">xDNS</a-select-option>
             <a-select-option value="xicmp">xICMP</a-select-option>
-            <a-select-option value="header-custom">Header Custom</a-select-option>
+            <a-select-option value="header-custom">自定义头部</a-select-option>
             <a-select-option value="noise">Noise</a-select-option>
           </template>
         </a-select>
@@ -299,7 +299,7 @@
         </a-form-item>
         <template v-for="(n, index) in mask.settings.noise" :key="index">
           <a-divider :style="{ margin: '0' }">
-            Noise [[ index + 1 ]]
+            噪声 [[ index + 1 ]]
             <a-icon
               type="delete"
               @click="() => mask.settings.noise.splice(index, 1)"
@@ -312,9 +312,9 @@
               :dropdown-class-name="themeSwitcher.currentTheme"
               @change="t => { if(t === 'base64') n.packet = RandomUtil.randomBase64(); else if(t === 'array') n.packet = []; else n.packet = ''; }"
             >
-              <a-select-option value="array">Array</a-select-option>
-              <a-select-option value="str">String</a-select-option>
-              <a-select-option value="hex">Hex</a-select-option>
+              <a-select-option value="array">数组</a-select-option>
+              <a-select-option value="str">字符串</a-select-option>
+              <a-select-option value="hex">十六进制</a-select-option>
               <a-select-option value="base64">Base64</a-select-option>
             </a-select>
           </a-form-item>
@@ -349,7 +349,7 @@
         </a-form-item>
         <template v-for="(c, index) in mask.settings.client" :key="index">
           <a-divider :style="{ margin: '0' }">
-            Client [[ index + 1 ]]
+            客户端 [[ index + 1 ]]
             <a-icon
               type="delete"
               @click="mask.settings.client.splice(index, 1)"
@@ -362,9 +362,9 @@
               :dropdown-class-name="themeSwitcher.currentTheme"
               @change="t => { if(t === 'base64') c.packet = RandomUtil.randomBase64(); else if(t === 'array') c.packet = []; else c.packet = ''; }"
             >
-              <a-select-option value="array">Array</a-select-option>
-              <a-select-option value="str">String</a-select-option>
-              <a-select-option value="hex">Hex</a-select-option>
+              <a-select-option value="array">数组</a-select-option>
+              <a-select-option value="str">字符串</a-select-option>
+              <a-select-option value="hex">十六进制</a-select-option>
               <a-select-option value="base64">Base64</a-select-option>
             </a-select>
           </a-form-item>
@@ -395,7 +395,7 @@
         </a-form-item>
         <template v-for="(s, index) in mask.settings.server" :key="index">
           <a-divider :style="{ margin: '0' }">
-            Server [[ index + 1 ]]
+            服务器 [[ index + 1 ]]
             <a-icon
               type="delete"
               @click="mask.settings.server.splice(index, 1)"
@@ -408,9 +408,9 @@
               :dropdown-class-name="themeSwitcher.currentTheme"
               @change="t => { if(t === 'base64') s.packet = RandomUtil.randomBase64(); else if(t === 'array') s.packet = []; else s.packet = ''; }"
             >
-              <a-select-option value="array">Array</a-select-option>
-              <a-select-option value="str">String</a-select-option>
-              <a-select-option value="hex">Hex</a-select-option>
+              <a-select-option value="array">数组</a-select-option>
+              <a-select-option value="str">字符串</a-select-option>
+              <a-select-option value="hex">十六进制</a-select-option>
               <a-select-option value="base64">Base64</a-select-option>
             </a-select>
           </a-form-item>
@@ -457,7 +457,7 @@
           <a-select-option value="reno">Reno</a-select-option>
           <a-select-option value="bbr">BBR</a-select-option>
           <a-select-option value="brutal">Brutal</a-select-option>
-          <a-select-option value="force-brutal">Force Brutal</a-select-option>
+          <a-select-option value="force-brutal">强制 Brutal</a-select-option>
         </a-select>
       </a-form-item>
       <a-form-item label="Debug">
