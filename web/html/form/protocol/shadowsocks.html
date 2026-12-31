@@ -14,7 +14,7 @@
       <table width="100%">
         <tr class="client-table-header">
           <th>{{ i18n "pages.inbounds.email" }}</th>
-          <th>Password</th>
+          <th>密码</th>
         </tr>
         <tr
           v-for="(client, index) in inbound.settings.shadowsockses"
@@ -49,7 +49,7 @@
         <template slot="title">
           <span>{{ i18n "reset" }}</span>
         </template>
-        Password
+        密码
         <a-icon
           @click="inbound.settings.password = RandomUtil.randomShadowsocksPassword(inbound.settings.method)"
           type="sync"
