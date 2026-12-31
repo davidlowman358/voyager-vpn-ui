@@ -14,15 +14,15 @@
     <a-switch v-model="inbound.stream.hysteria.masqueradeSwitch"></a-switch>
   </a-form-item>
   <template v-if="inbound.stream.hysteria.masqueradeSwitch">
-    <div class="bo-if-sub">Masquerade</div>
+    <div class="bo-if-sub">伪装</div>
     <a-form-item label="Type">
       <a-select
         v-model="inbound.stream.hysteria.masquerade.type"
         :dropdown-class-name="themeSwitcher.currentTheme"
       >
-        <a-select-option value="file">File</a-select-option>
-        <a-select-option value="proxy">Proxy</a-select-option>
-        <a-select-option value="string">String</a-select-option>
+        <a-select-option value="file">文件</a-select-option>
+        <a-select-option value="proxy">代理</a-select-option>
+        <a-select-option value="string">字符串</a-select-option>
       </a-select>
     </a-form-item>
     <a-form-item
