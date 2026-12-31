@@ -6,7 +6,7 @@
         <a-tooltip>
           <template slot="title">
             <span>{{ i18n "pages.xray.rules.useComma" }}</span>
-          </template> Source IPs <a-icon type="question-circle"></a-icon>
+          </template> 源 IP <a-icon type="question-circle"></a-icon>
         </a-tooltip>
       </template>
       <a-input v-model.trim="ruleModal.rule.sourceIP" placeholder="e.g. 0.0.0.0/8, fc00::/7, geoip:ir"></a-input>
@@ -16,7 +16,7 @@
         <a-tooltip>
           <template slot="title">
             <span>{{ i18n "pages.xray.rules.useComma" }}</span>
-          </template> Source Port <a-icon type="question-circle"></a-icon>
+          </template> 源端口 <a-icon type="question-circle"></a-icon>
         </a-tooltip>
       </template>
       <a-input v-model.trim="ruleModal.rule.sourcePort" placeholder="e.g. 53,443,1000-2000"></a-input>
@@ -26,7 +26,7 @@
         <a-tooltip>
           <template slot="title">
             <span>{{ i18n "pages.xray.rules.useComma" }}</span>
-          </template> VLESS Route <a-icon type="question-circle"></a-icon>
+          </template> VLESS 路由 <a-icon type="question-circle"></a-icon>
         </a-tooltip>
       </template>
       <a-input v-model.trim="ruleModal.rule.vlessRoute" placeholder="e.g. 53,443,1000-2000"></a-input>
@@ -69,7 +69,7 @@
         <a-tooltip>
           <template slot="title">
             <span>{{ i18n "pages.xray.rules.useComma" }}</span>
-          </template> Domain <a-icon type="question-circle"></a-icon>
+          </template> 域名 <a-icon type="question-circle"></a-icon>
         </a-tooltip>
       </template>
       <a-input v-model.trim="ruleModal.rule.domain" placeholder="e.g. google.com, geosite:cn"></a-input>
@@ -79,7 +79,7 @@
         <a-tooltip>
           <template slot="title">
             <span>{{ i18n "pages.xray.rules.useComma" }}</span>
-          </template> User <a-icon type="question-circle"></a-icon>
+          </template> 用户 <a-icon type="question-circle"></a-icon>
         </a-tooltip>
       </template>
       <a-input v-model.trim="ruleModal.rule.user" placeholder="e.g. email address"></a-input>
@@ -89,7 +89,7 @@
         <a-tooltip>
           <template slot="title">
             <span>{{ i18n "pages.xray.rules.useComma" }}</span>
-          </template> Port <a-icon type="question-circle"></a-icon>
+          </template> 端口 <a-icon type="question-circle"></a-icon>
         </a-tooltip>
       </template>
       <a-input v-model.trim="ruleModal.rule.port" placeholder="e.g. 53,443,1000-2000"></a-input>
@@ -109,7 +109,7 @@
         <a-tooltip>
           <template slot="title">
             <span>{{ i18n "pages.xray.balancer.balancerDesc" }}</span>
-          </template> Balancer Tag <a-icon type="question-circle"></a-icon>
+          </template> 负载均衡标识 <a-icon type="question-circle"></a-icon>
         </a-tooltip>
       </template>
       <a-select v-model="ruleModal.rule.balancerTag" :dropdown-class-name="themeSwitcher.currentTheme">
