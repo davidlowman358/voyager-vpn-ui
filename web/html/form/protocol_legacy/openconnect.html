@@ -18,7 +18,7 @@
                     Auto-managed contiguous block (10.4.x). Grows automatically as
                     clients are added.
                 </template>
-                IP Range
+                IP 地址段
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -32,7 +32,7 @@
             ></a-input>
         </template>
         <span v-else :style="{ color: '#888' }">
-            Assigned automatically on save
+            保存时自动分配
         </span>
     </a-form-item>
     <a-form-item label="DNS 1">
@@ -55,7 +55,7 @@
                     Simultaneous devices per account (each gets its own IP).
                     10 = ten consecutive IPs per account (default). Lower it to fit more accounts in the pool, raise it for accounts that run more devices; 0 reserves a 16-IP block, which is still a cap and not unlimited. Max 64.
                 </template>
-                User Limit
+                设备数限制
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -73,22 +73,22 @@
                     device connects: reject the new one, or accept it and
                     disconnect that account's oldest device.
                 </template>
-                User Limit Strategy
+                超限策略
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
         <a-radio-group v-model="inbound.settings.userLimitStrategy" button-style="solid">
-            <a-radio-button value="accept">Accept</a-radio-button>
-            <a-radio-button value="reject">Reject</a-radio-button>
+            <a-radio-button value="accept">接受</a-radio-button>
+            <a-radio-button value="reject">拒绝</a-radio-button>
         </a-radio-group>
     </a-form-item>
     <a-form-item>
         <template slot="label">
             <a-tooltip>
                 <template slot="title">
-                    Allow connected clients to reach each other
+                    允许已连接客户端互相访问
                 </template>
-                Client to Client
+                客户端互访
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -101,9 +101,9 @@
         <template slot="label">
             <a-tooltip>
                 <template slot="title">
-                    Also reach clients of other inbounds (both inbounds must enable this)
+                    同时允许访问其他入站的客户端（双方入站均需开启）
                 </template>
-                Cross Inbound
+                跨入站互访
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -113,11 +113,11 @@
         ></a-switch>
     </a-form-item>
 
-    <a-divider>TLS Certificate</a-divider>
+    <a-divider>TLS 证书</a-divider>
     <a-form-item label="Certificate Source">
         <a-radio-group v-model="inbound.settings.tlsUseFile" button-style="solid">
-            <a-radio-button :value="true">Path</a-radio-button>
-            <a-radio-button :value="false">Content</a-radio-button>
+            <a-radio-button :value="true">路径</a-radio-button>
+            <a-radio-button :value="false">内容</a-radio-button>
         </a-radio-group>
     </a-form-item>
     <!-- The managed certificate picker. Same list and same stable paths as the
@@ -170,7 +170,7 @@
         </a-form-item>
         <a-form-item :wrapper-col="{ md: {offset:8, span:14} }">
             <a-button type="primary" @click="generateOcservCert">
-                Generate Self-Signed Cert
+                生成自签名证书
             </a-button>
         </a-form-item>
     </template>
@@ -182,7 +182,7 @@
                     in the exported credentials and account info instead of the panel
                     host. Add one entry per endpoint.
                 </template>
-                External Proxy
+                外部代理
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
