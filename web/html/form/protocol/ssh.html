@@ -14,7 +14,7 @@
                     sharing one IP behind NAT count as one, so this caps addresses, not
                     devices.
                 </template>
-                IP Limit
+                IP 限制
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -33,13 +33,13 @@
                     connects: reject the new one, or accept it and disconnect that
                     account's oldest IP (all of its sessions).
                 </template>
-                IP Limit Strategy
+                IP 超限策略
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
         <a-radio-group v-model="inbound.settings.userLimitStrategy" button-style="solid">
-            <a-radio-button value="accept">Accept</a-radio-button>
-            <a-radio-button value="reject">Reject</a-radio-button>
+            <a-radio-button value="accept">接受</a-radio-button>
+            <a-radio-button value="reject">拒绝</a-radio-button>
         </a-radio-group>
     </a-form-item>
 
@@ -59,7 +59,7 @@
                     generated client config instead of this server's address. Leave
                     off to use the panel host.
                 </template>
-                External Proxy
+                外部代理
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
