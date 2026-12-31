@@ -18,7 +18,7 @@
                     Auto-managed contiguous block. Grows automatically as
                     clients are added.
                 </template>
-                IP Range
+                IP 地址段
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -32,7 +32,7 @@
             ></a-input>
         </template>
         <span v-else :style="{ color: '#888' }">
-            Assigned automatically on save
+            保存时自动分配
         </span>
     </a-form-item>
     <a-form-item label="DNS 1">
@@ -61,7 +61,7 @@
                     better pool capacity. 0 = the maximum, 64 devices, which issues 64
                     configs and fits only ~3 accounts per /24.
                 </template>
-                User Limit
+                设备数限制
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -79,22 +79,22 @@
                     device connects: reject the new one, or accept it and
                     disconnect that account's oldest device.
                 </template>
-                User Limit Strategy
+                超限策略
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
         <a-radio-group v-model="inbound.settings.userLimitStrategy" button-style="solid">
-            <a-radio-button value="accept">Accept</a-radio-button>
-            <a-radio-button value="reject">Reject</a-radio-button>
+            <a-radio-button value="accept">接受</a-radio-button>
+            <a-radio-button value="reject">拒绝</a-radio-button>
         </a-radio-group>
     </a-form-item>
     <a-form-item>
         <template slot="label">
             <a-tooltip>
                 <template slot="title">
-                    Allow connected clients to reach each other
+                    允许已连接客户端互相访问
                 </template>
-                Client to Client
+                客户端互访
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -107,9 +107,9 @@
         <template slot="label">
             <a-tooltip>
                 <template slot="title">
-                    Also reach clients of other inbounds (both inbounds must enable this)
+                    同时允许访问其他入站的客户端（双方入站均需开启）
                 </template>
-                Cross Inbound
+                跨入站互访
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -126,7 +126,7 @@
                     keypair). The server generates one PSK per account automatically;
                     nothing to enter here.
                 </template>
-                Preshared Key
+                预共享密钥
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -139,7 +139,7 @@
                     The server's public key. Generated automatically on save; keys
                     are never created in the browser.
                 </template>
-                Server Public Key
+                服务器公钥
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
@@ -153,7 +153,7 @@
                     generated client config and QR instead of this server's address.
                     Clients dial the first that works. Leave off to use the panel host.
                 </template>
-                External Proxy
+                外部代理
                 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
         </template>
