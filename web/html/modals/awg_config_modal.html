@@ -4,11 +4,11 @@
   <a-spin :spinning="awgConfigModal.loading">
     <div v-if="!awgConfigModal.loading && awgConfigModal.devices.length === 0"
       :style="{ color: '#888', textAlign: 'center', padding: '24px' }">
-      No AmneziaWG configuration is available for this account yet.
+      此账号暂无可用的 AmneziaWG 配置。
     </div>
     <div v-for="(dev, index) in awgConfigModal.devices" :key="index" class="wg-cfg-device">
       <div class="wg-cfg-head">
-        <b>AmneziaWG Config</b>
+        <b>AmneziaWG 配置</b>
         <a-tag color="green" :style="{ marginInlineStart: '8px' }">[[ dev.ip ]]</a-tag>
         <a-tag v-if="dev.remark" color="blue" :style="{ marginInlineStart: '8px' }">[[ dev.remark ]]</a-tag>
       </div>
@@ -18,10 +18,10 @@
             :style="{ fontFamily: 'monospace', fontSize: '12px' }"></a-textarea>
           <a-space :style="{ marginTop: '8px' }">
             <a-button size="small" @click="copy(dev.config)">
-              <a-icon type="copy"></a-icon> Copy
+              <a-icon type="copy"></a-icon> 复制
             </a-button>
             <a-button size="small" @click="download(dev)">
-              <a-icon type="download"></a-icon> Download
+              <a-icon type="download"></a-icon> 下载
             </a-button>
           </a-space>
         </div>
