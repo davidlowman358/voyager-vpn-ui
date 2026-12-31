@@ -1,0 +1,44 @@
+name: Build 航海家 VPN UI
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Build binary
+        run: ./build.sh
+
+      - name: Publish Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          if [ "$TAG" = "main" ]; then TAG="v1.9.5"; fi
+          cp build/out/vpn-ui-amd64 vpn-ui-amd64
+          sha256sum vpn-ui-amd64 > vpn-ui-amd64.sha256
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" \
+            --title "航海家 $TAG" \
+            --notes "航海家白牌版：全中文界面、暗夜紫主题、Telegram 客服（https://t.me/lowman1888）、移除作者外链与捐赠。" || true
+          gh release upload "$TAG" vpn-ui-amd64 vpn-ui-amd64.sha256 \
+            -R "$GITHUB_REPOSITORY" --clobber
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY"
