@@ -50,26 +50,26 @@
             <a-collapse>
                 <a-collapse-panel header='{{ i18n "pages.settings.fragmentSett"}}' v-if="fragment">
                     <a-setting-list-item paddings="small">
-                        <template #title>Packets</template>
+                        <template #title>数据包</template>
                         <template #control>
                             <a-input type="text" v-model="fragmentPackets"
                                 placeholder="1-1 | 1-3 | tlshello | ..."></a-input>
                         </template>
                     </a-setting-list-item>
                     <a-setting-list-item paddings="small">
-                        <template #title>Length</template>
+                        <template #title>长度</template>
                         <template #control>
                             <a-input type="text" v-model="fragmentLength" placeholder="100-200"></a-input>
                         </template>
                     </a-setting-list-item>
                     <a-setting-list-item paddings="small">
-                        <template #title>Interval</template>
+                        <template #title>间隔</template>
                         <template #control>
                             <a-input type="text" v-model="fragmentInterval" placeholder="10-20"></a-input>
                         </template>
                     </a-setting-list-item>
                     <a-setting-list-item paddings="small">
-                        <template #title>MaxSplit</template>
+                        <template #title>最大分片</template>
                         <template #control>
                             <a-input type="text" v-model="fragmentMaxSplit" placeholder="300-400"></a-input>
                         </template>
@@ -80,7 +80,7 @@
     </a-collapse-panel>
     <a-collapse-panel key="3" header="Noises">
         <a-setting-list-item paddings="small">
-            <template #title>Noises</template>
+            <template #title>噪声</template>
             <template #description>{{ i18n "pages.settings.noisesDesc"}}</template>
             <template #control>
                 <a-switch v-model="noises"></a-switch>
@@ -90,7 +90,7 @@
             <a-collapse>
                 <a-collapse-panel v-for="(noise, index) in noisesArray" :key="index" :header="`Noise №${index + 1}`">
                     <a-setting-list-item paddings="small">
-                        <template #title>Type</template>
+                        <template #title>类型</template>
                         <template #control>
                             <a-select :value="noise.type" :style="{ width: '100%' }"
                                 :dropdown-class-name="themeSwitcher.currentTheme"
@@ -103,7 +103,7 @@
                         </template>
                     </a-setting-list-item>
                     <a-setting-list-item paddings="small">
-                        <template #title>Packet</template>
+                        <template #title>数据包</template>
                         <template #control>
                             <a-input type="text" :value="noise.packet"
                                 @input="(value) => updateNoisePacket(index, event.target.value)"
@@ -111,7 +111,7 @@
                         </template>
                     </a-setting-list-item>
                     <a-setting-list-item paddings="small">
-                        <template #title>Delay (ms)</template>
+                        <template #title>延迟 (ms)</template>
                         <template #control>
                             <a-input type="text" :value="noise.delay"
                                 @input="(value) => updateNoiseDelay(index, event.target.value)"
@@ -119,7 +119,7 @@
                         </template>
                     </a-setting-list-item>
                     <a-setting-list-item paddings="small">
-                        <template #title>ApplyTo</template>
+                        <template #title>应用于</template>
                         <template #control>
                             <a-select :value="noise.applyTo" :style="{ width: '100%' }"
                                 :dropdown-class-name="themeSwitcher.currentTheme"
@@ -132,11 +132,11 @@
                     </a-setting-list-item>
                     <a-space direction="horizontal" :style="{ padding: '10px 20px' }">
                         <a-button v-if="noisesArray.length > 1" type="danger"
-                            @click="removeNoise(index)">Remove</a-button>
+                            @click="removeNoise(index)">移除</a-button>
                     </a-space>
                 </a-collapse-panel>
             </a-collapse>
-            <a-button v-if="noises" type="primary" @click="addNoise" :style="{ marginTop: '10px' }">Add Noise</a-button>
+            <a-button v-if="noises" type="primary" @click="addNoise" :style="{ marginTop: '10px' }">添加噪声</a-button>
         </a-list-item>
     </a-collapse-panel>
     <a-collapse-panel key="4" header='{{ i18n "pages.settings.mux"}}'>
@@ -151,7 +151,7 @@
             <a-collapse>
                 <a-collapse-panel header='{{ i18n "pages.settings.muxSett"}}'>
                     <a-setting-list-item paddings="small">
-                        <template #title>Concurrency</template>
+                        <template #title>并发数</template>
                         <template #control>
                             <a-input-number v-model="muxConcurrency" :min="-1" :max="1024"
                                 :style="{ width: '100%' }"></a-input-number>
