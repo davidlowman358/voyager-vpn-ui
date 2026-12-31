@@ -22,19 +22,19 @@
       </a-divider>
       <a-row :gutter="8" :style="{ marginBottom: '8px' }">
         <a-col :xs="24" :md="12" :style="{ marginBottom: '8px' }">
-          <div :style="{ marginBottom: '4px', color: '#888' }">Server address (their "remote")</div>
+          <div :style="{ marginBottom: '4px', color: '#888' }">服务器地址（对端的 "remote"）</div>
           <a-input :value="peer.serverIp" read-only @click="copy(peer.serverIp)"></a-input>
         </a-col>
         <a-col :xs="24" :md="12" :style="{ marginBottom: '8px' }">
-          <div :style="{ marginBottom: '4px', color: '#888' }">Their tunnel address</div>
+          <div :style="{ marginBottom: '4px', color: '#888' }">对端隧道地址</div>
           <a-input :value="peer.innerIp" read-only @click="copy(peer.innerIp)"></a-input>
         </a-col>
         <a-col :xs="24" :md="12" :style="{ marginBottom: '8px' }">
-          <div :style="{ marginBottom: '4px', color: '#888' }">Gateway (their default route)</div>
+          <div :style="{ marginBottom: '4px', color: '#888' }">网关（对端默认路由）</div>
           <a-input :value="peer.gatewayIp" read-only @click="copy(peer.gatewayIp)"></a-input>
         </a-col>
         <a-col :xs="24" :md="12" :style="{ marginBottom: '8px' }">
-          <div :style="{ marginBottom: '4px', color: '#888' }">Their public IP</div>
+          <div :style="{ marginBottom: '4px', color: '#888' }">对端公网 IP</div>
           <a-input
             :value="peer.dynamic ? 'dynamic (learned)' : peer.peerIp"
             read-only
@@ -63,7 +63,7 @@
         message="IPsec optional: both encrypted and bare GRE are accepted."
       ></a-alert>
       <a-form-item v-if="peer.ipsecPsk" :style="{ marginBottom: '8px' }">
-        <div :style="{ marginBottom: '4px', color: '#888' }">IPsec pre-shared key</div>
+        <div :style="{ marginBottom: '4px', color: '#888' }">IPsec 预共享密钥</div>
         <a-input :value="peer.ipsecPsk" read-only @click="copy(peer.ipsecPsk)"></a-input>
       </a-form-item>
 
@@ -86,8 +86,8 @@
            stay empty is worth a row: blank is a decision here, not an omission. -->
       <div class="gre-out">
         <div class="gre-out-h">
-          <b>Point another vpn-ui panel at this inbound</b>
-          <span>its Outbound form, box by box</span>
+          <b>将另一台航海家面板指向此入站</b>
+          <span>在其「出站」表单中逐项填写</span>
         </div>
         <div class="gre-out-row" v-for="f in greConfigModal.outboundFields(peer)" :key="f.label"
           :class="{ 'gre-out-row--blank': !f.value }">
@@ -104,7 +104,7 @@
            of them, and RouterOS syntax pasted into a shell (or the reverse) fails in ways
            that look like the tunnel is broken. -->
       <div :style="{ marginBottom: '4px', color: '#888' }">
-        MikroTik RouterOS setup (click to copy)
+        MikroTik RouterOS 配置（点击复制）
       </div>
       <a-textarea
         :value="peer.configMikrotik"
@@ -117,10 +117,10 @@
         type="primary"
         :style="{ marginTop: '8px' }"
         @click="download(peer, 'mikrotik')"
-      >Download .txt</a-button>
+      >下载 .txt</a-button>
 
       <div :style="{ margin: '16px 0 4px', color: '#888' }">
-        Linux setup (click to copy)
+        Linux 配置（点击复制）
       </div>
       <a-textarea
         :value="peer.configLinux"
@@ -133,7 +133,7 @@
         type="primary"
         :style="{ marginTop: '8px' }"
         @click="download(peer, 'linux')"
-      >Download .txt</a-button>
+      >下载 .txt</a-button>
     </div>
     {{ template "component/aSubBlock" "gre" }}
   </a-spin>
