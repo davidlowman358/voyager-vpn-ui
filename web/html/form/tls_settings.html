@@ -26,7 +26,7 @@
       <a-radio-group v-model="inbound.stream.security" button-style="solid">
         <a-radio-button value="none">{{ i18n "none" }}</a-radio-button>
         <a-radio-button v-if="inbound.canEnableReality()"
-          value="reality">Reality</a-radio-button>
+          value="reality">REALITY</a-radio-button>
         <a-radio-button value="tls">TLS</a-radio-button>
       </a-radio-group>
     </a-form-item>
@@ -47,7 +47,7 @@
     <a-form-item label="Cipher Suites">
       <a-select v-model="inbound.stream.tls.cipherSuites"
         :dropdown-class-name="themeSwitcher.currentTheme">
-        <a-select-option value>Auto</a-select-option>
+        <a-select-option value>自动</a-select-option>
         <a-select-option v-for="key,value in TLS_CIPHER_OPTION" :value="key">[[
           value ]]</a-select-option>
       </a-select>
@@ -72,7 +72,7 @@
       <a-select v-model="inbound.stream.tls.settings.fingerprint"
         :style="{ width: '100%' }"
         :dropdown-class-name="themeSwitcher.currentTheme">
-        <a-select-option value>None</a-select-option>
+        <a-select-option value>无</a-select-option>
         <a-select-option v-for="key in UTLS_FINGERPRINT" :value="key">[[ key
           ]]</a-select-option>
       </a-select>
@@ -190,7 +190,7 @@
       <a-space>
         <a-button type="primary" icon="import" @click="getNewEchCert">Get New
           ECH Cert</a-button>
-        <a-button danger @click="clearEchCert">Clear</a-button>
+        <a-button danger @click="clearEchCert">清空</a-button>
       </a-space>
     </a-form-item>
   </template>
