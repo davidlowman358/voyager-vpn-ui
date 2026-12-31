@@ -205,7 +205,7 @@
             :wrapper-col="{ md: {span:14} }"
           >
             <a-divider :style="{ margin: '0' }">
-              Noise [[ index + 1 ]]
+              噪声 [[ index + 1 ]]
               <a-icon
                 v-if="outbound.settings.noises.length > 1"
                 type="delete"
@@ -287,7 +287,7 @@
           :wrapper-col="{ md: {span:14} }"
         >
           <a-divider :style="{ margin: '0' }">
-            Rule [[ index + 1 ]]
+            规则 [[ index + 1 ]]
             <a-icon
               type="delete"
               @click="() => outbound.settings.delRule(index)"
@@ -310,9 +310,9 @@
             <template slot="label">
               <a-tooltip>
                 <template slot="title">
-                  <span>Single qtype (e.g. 28) or list/range (e.g. 1,3,23-24)</span>
+                  <span>单个查询类型（如 28）或列表/范围（如 1,3,23-24）</span>
                 </template>
-                QType
+                查询类型
                 <a-icon type="question-circle"></a-icon>
               </a-tooltip>
             </template>
@@ -326,9 +326,9 @@
             <template slot="label">
               <a-tooltip>
                 <template slot="title">
-                  <span>Comma-separated domain rules, e.g. domain:example.com,full:example.com</span>
+                  <span>逗号分隔的域名规则，如 domain:example.com,full:example.com</span>
                 </template>
-                Domain
+                域名
                 <a-icon type="question-circle"></a-icon>
               </a-tooltip>
             </template>
@@ -409,7 +409,7 @@
               <template slot="title">
                 <span>{{ i18n "pages.xray.rules.useComma" }}</span>
               </template>
-              Reserved <a-icon type="question-circle"></a-icon>
+              保留 <a-icon type="question-circle"></a-icon>
             </a-tooltip>
           </template>
           <a-input v-model="outbound.settings.reserved"></a-input>
@@ -429,7 +429,7 @@
           :wrapper-col="{ md: {span:14} }"
         >
           <a-divider :style="{ margin: '0' }">
-            Peer [[ index + 1 ]]
+            对端 [[ index + 1 ]]
             <a-icon
               v-if="outbound.settings.peers.length>1"
               type="delete"
@@ -915,7 +915,7 @@
                 to match the server. 5 and below is not accepted here because the
                 session library silently rewrites anything in that range to 30.
               </template>
-              Idle Check
+              空闲检测
               <a-icon type="question-circle"></a-icon>
             </a-tooltip>
           </template>
@@ -936,7 +936,7 @@
                 session library rewrites anything in that range to 30, so a "2
                 second timeout" would quietly become fifteen times that.
               </template>
-              Idle Timeout
+              空闲超时
               <a-icon type="question-circle"></a-icon>
             </a-tooltip>
           </template>
@@ -956,7 +956,7 @@
                 Costs a little memory and one connection each, and saves the
                 handshake on a burst of new connections. Blank means none held.
               </template>
-              Min Idle
+              最小空闲连接
               <a-icon type="question-circle"></a-icon>
             </a-tooltip>
           </template>
@@ -976,7 +976,7 @@
                 idle one. Costs a full handshake each time, and is the escape
                 hatch for a server or a middlebox that mishandles reuse.
               </template>
-              No Reuse
+              禁用复用
               <a-icon type="question-circle"></a-icon>
             </a-tooltip>
           </template>
@@ -1026,7 +1026,7 @@
             v-if="!outbound.stream.tls.alpn || !outbound.stream.tls.alpn.length"
             :style="{ color: 'var(--error)', fontSize: '12px', lineHeight: '1.5', marginTop: '4px' }"
           >
-            An empty ALPN will not connect to a TUIC server. Set h3.
+            ALPN 为空时无法连接 TUIC 服务端，请填写 h3。
           </div>
         </a-form-item>
         <a-form-item>
@@ -1036,7 +1036,7 @@
                 QUIC congestion controller. Must be supported by the server, but
                 does not have to match it: each direction picks its own.
               </template>
-              Congestion
+              拥塞控制
               <a-icon type="question-circle"></a-icon>
             </a-tooltip>
           </template>
@@ -1058,7 +1058,7 @@
                 survives paths that drop datagrams at the cost of head-of-line
                 blocking. Both ends must agree.
               </template>
-              UDP Relay
+              UDP 转发
               <a-icon type="question-circle"></a-icon>
             </a-tooltip>
           </template>
@@ -1088,9 +1088,9 @@
           <template slot="label">
             <a-tooltip>
               <template slot="title">
-                Keepalive interval in seconds. Blank for the core's default (10).
+                保活间隔（秒）。留空则使用内核默认值（10）。
               </template>
-              Heartbeat
+              心跳
               <a-icon type="question-circle"></a-icon>
             </a-tooltip>
           </template>
@@ -1118,7 +1118,7 @@
                 traffic against, and it is also the Basic username unless the
                 account has a separate one, in which case fill that in below.
               </template>
-              Email
+              邮箱
               <a-icon type="question-circle"></a-icon>
             </a-tooltip>
           </template>
@@ -1134,7 +1134,7 @@
                 before servers had this field uses. A colon cannot be expressed in
                 Basic, so it is refused.
               </template>
-              Username
+              用户名
               <a-icon type="question-circle"></a-icon>
             </a-tooltip>
           </template>
@@ -1429,7 +1429,7 @@
               v-model="outbound.stream.hysteria.congestion"
               :dropdown-class-name="themeSwitcher.currentTheme"
             >
-              <a-select-option value>BBR (Auto)</a-select-option>
+              <a-select-option value>BBR（自动）</a-select-option>
               <a-select-option value="brutal">Brutal</a-select-option>
             </a-select>
           </a-form-item>
@@ -1534,7 +1534,7 @@
             :wrapper-col="{ md: {span:14} }"
           >
             <a-divider :style="{ margin: '0' }">
-              TCP Mask [[ index + 1 ]]
+              TCP 掩码 [[ index + 1 ]]
               <a-icon
                 type="delete"
                 @click="() => outbound.stream.delTcpMask(index)"
@@ -1547,8 +1547,8 @@
                 @change="(type) => { mask.settings = mask._getDefaultSettings(type, {}); }"
                 :dropdown-class-name="themeSwitcher.currentTheme"
               >
-                <a-select-option value="fragment">Fragment</a-select-option>
-                <a-select-option value="header-custom">Header Custom</a-select-option>
+                <a-select-option value="fragment">分片</a-select-option>
+                <a-select-option value="header-custom">自定义头部</a-select-option>
                 <a-select-option value="sudoku">Sudoku</a-select-option>
               </a-select>
             </a-form-item>
@@ -1608,7 +1608,7 @@
               </a-form-item>
               <template v-for="(group, gi) in mask.settings.clients" :key="'cg'+gi">
                 <a-divider :style="{ margin: '0' }">
-                  Clients Group [[ gi + 1 ]]
+                  客户端组 [[ gi + 1 ]]
                   <a-icon
                     type="delete"
                     @click="mask.settings.clients.splice(gi, 1)"
@@ -1619,9 +1619,9 @@
                   <a-form-item label='{{ i18n "pages.xray.outbound.type" }}'>
                     <a-select v-model="item.type" :dropdown-class-name="themeSwitcher.currentTheme"
                       @change="t => { if(t === 'array') { item.rand = 0; item.packet = []; } else { item.packet = ''; } }">
-                      <a-select-option value="array">Array</a-select-option>
-                      <a-select-option value="str">String</a-select-option>
-                      <a-select-option value="hex">Hex</a-select-option>
+                      <a-select-option value="array">数组</a-select-option>
+                      <a-select-option value="str">字符串</a-select-option>
+                      <a-select-option value="hex">十六进制</a-select-option>
                       <a-select-option value="base64">Base64</a-select-option>
                     </a-select>
                   </a-form-item>
@@ -1653,7 +1653,7 @@
               </a-form-item>
               <template v-for="(group, gi) in mask.settings.servers" :key="'sg'+gi">
                 <a-divider :style="{ margin: '0' }">
-                  Servers Group [[ gi + 1 ]]
+                  服务器组 [[ gi + 1 ]]
                   <a-icon
                     type="delete"
                     @click="mask.settings.servers.splice(gi, 1)"
@@ -1664,9 +1664,9 @@
                   <a-form-item label='{{ i18n "pages.xray.outbound.type" }}'>
                     <a-select v-model="item.type" :dropdown-class-name="themeSwitcher.currentTheme"
                       @change="t => { if(t === 'array') { item.rand = 0; item.packet = []; } else { item.packet = ''; } }">
-                      <a-select-option value="array">Array</a-select-option>
-                      <a-select-option value="str">String</a-select-option>
-                      <a-select-option value="hex">Hex</a-select-option>
+                      <a-select-option value="array">数组</a-select-option>
+                      <a-select-option value="str">字符串</a-select-option>
+                      <a-select-option value="hex">十六进制</a-select-option>
                       <a-select-option value="base64">Base64</a-select-option>
                     </a-select>
                   </a-form-item>
@@ -1713,7 +1713,7 @@
             :wrapper-col="{ md: {span:14} }"
           >
             <a-divider :style="{ margin: '0' }">
-              UDP Mask [[ index + 1 ]]
+              UDP 掩码 [[ index + 1 ]]
               <a-icon
                 type="delete"
                 @click="() => outbound.stream.delUdpMask(index)"
@@ -1759,7 +1759,7 @@
                   >
                   <a-select-option value="xdns">xDNS</a-select-option>
                   <a-select-option value="xicmp">xICMP</a-select-option>
-                  <a-select-option value="header-custom">Header Custom</a-select-option>
+                  <a-select-option value="header-custom">自定义头部</a-select-option>
                   <a-select-option value="noise">Noise</a-select-option>
                 </template>
               </a-select>
@@ -1804,7 +1804,7 @@
               </a-form-item>
               <template v-for="(n, index) in mask.settings.noise" :key="index">
                 <a-divider :style="{ margin: '0' }">
-                  Noise [[ index + 1 ]]
+                  噪声 [[ index + 1 ]]
                   <a-icon
                     type="delete"
                     @click="() => mask.settings.noise.splice(index, 1)"
@@ -1817,9 +1817,9 @@
                     :dropdown-class-name="themeSwitcher.currentTheme"
                     @change="t => { if(t === 'array') n.packet = []; else n.packet = ''; }"
                   >
-                    <a-select-option value="array">Array</a-select-option>
-                    <a-select-option value="str">String</a-select-option>
-                    <a-select-option value="hex">Hex</a-select-option>
+                    <a-select-option value="array">数组</a-select-option>
+                    <a-select-option value="str">字符串</a-select-option>
+                    <a-select-option value="hex">十六进制</a-select-option>
                     <a-select-option value="base64">Base64</a-select-option>
                   </a-select>
                 </a-form-item>
@@ -1853,7 +1853,7 @@
               </a-form-item>
               <template v-for="(c, index) in mask.settings.client" :key="index">
                 <a-divider :style="{ margin: '0' }">
-                  Client [[ index + 1 ]]
+                  客户端 [[ index + 1 ]]
                   <a-icon
                     type="delete"
                     @click="mask.settings.client.splice(index, 1)"
@@ -1866,9 +1866,9 @@
                     :dropdown-class-name="themeSwitcher.currentTheme"
                     @change="t => { if(t === 'array') c.packet = []; else c.packet = ''; }"
                   >
-                    <a-select-option value="array">Array</a-select-option>
-                    <a-select-option value="str">String</a-select-option>
-                    <a-select-option value="hex">Hex</a-select-option>
+                    <a-select-option value="array">数组</a-select-option>
+                    <a-select-option value="str">字符串</a-select-option>
+                    <a-select-option value="hex">十六进制</a-select-option>
                     <a-select-option value="base64">Base64</a-select-option>
                   </a-select>
                 </a-form-item>
@@ -1895,7 +1895,7 @@
               </a-form-item>
               <template v-for="(s, index) in mask.settings.server" :key="index">
                 <a-divider :style="{ margin: '0' }">
-                  Server [[ index + 1 ]]
+                  服务器 [[ index + 1 ]]
                   <a-icon
                     type="delete"
                     @click="mask.settings.server.splice(index, 1)"
@@ -1908,9 +1908,9 @@
                     :dropdown-class-name="themeSwitcher.currentTheme"
                     @change="t => { if(t === 'array') s.packet = []; else s.packet = ''; }"
                   >
-                    <a-select-option value="array">Array</a-select-option>
-                    <a-select-option value="str">String</a-select-option>
-                    <a-select-option value="hex">Hex</a-select-option>
+                    <a-select-option value="array">数组</a-select-option>
+                    <a-select-option value="str">字符串</a-select-option>
+                    <a-select-option value="hex">十六进制</a-select-option>
                     <a-select-option value="base64">Base64</a-select-option>
                   </a-select>
                 </a-form-item>
@@ -1958,7 +1958,7 @@
                 <a-select-option value="reno">Reno</a-select-option>
                 <a-select-option value="bbr">BBR</a-select-option>
                 <a-select-option value="brutal">Brutal</a-select-option>
-                <a-select-option value="force-brutal">Force Brutal</a-select-option>
+                <a-select-option value="force-brutal">强制 Brutal</a-select-option>
               </a-select>
             </a-form-item>
             <a-form-item label="Debug">
@@ -2031,7 +2031,7 @@
             >
             <a-radio-button value="tls">TLS</a-radio-button>
             <a-radio-button v-if="outbound.canEnableReality()" value="reality"
-              >Reality</a-radio-button
+              >REALITY</a-radio-button
             >
           </a-radio-group>
         </a-form-item>
@@ -2044,7 +2044,7 @@
               v-model="outbound.stream.tls.fingerprint"
               :dropdown-class-name="themeSwitcher.currentTheme"
             >
-              <a-select-option value>None</a-select-option>
+              <a-select-option value>无</a-select-option>
               <a-select-option v-for="key in UTLS_FINGERPRINT" :value="key"
                 >[[ key ]]</a-select-option
               >
