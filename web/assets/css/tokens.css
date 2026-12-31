@@ -86,11 +86,11 @@
  * ------------------------------------------------------------------ */
 
 :root {
-  --bg:#f4f6f8;
+  --bg:#f7f5fc;
   --surface:#ffffff;
-  --surface-2:#eef2f4;
-  --border:#e4e9ee;
-  --border-strong:#d2dae1;
+  --surface-2:#f1edfa;
+  --border:#e6e0f2;
+  --border-strong:#d5cbe8;
 
   --text:#1b2430;          /* 15.65:1 on --surface */
   --text-2:#5a6675;        /*  5.85:1 on --surface */
@@ -99,9 +99,9 @@
   /* Brand. --accent is the identity colour and is used for text, borders,
      icons and rings. --accent-strong is ONLY for filled surfaces that carry
      --on-accent text, where the brand green is fractionally too light. */
-  --accent:#008771;        /*  4.46:1 as text on --surface */
-  --accent-strong:#00806b; /*  4.88:1 behind white text */
-  --accent-weak:#e2f2ee;
+  --accent:#6d28d9;        /*  6.44:1 as text on --surface */
+  --accent-strong:#6d28d9; /*  6.44:1 behind white text */
+  --accent-weak:#f3e8ff;
   --on-accent:#ffffff;
 
   /* Status scale. RESERVED: these four encode state and nothing else, and
@@ -144,20 +144,20 @@
  * ------------------------------------------------------------------ */
 
 body.dark {
-  --bg:#0a1222;
-  --surface:#151f31;
-  --surface-2:#1c2740;
-  --border:#2c3950;
-  --border-strong:#3c4b68;
+  --bg:#120e1c;
+  --surface:#1c1629;
+  --surface-2:#261e37;
+  --border:#382c4f;
+  --border-strong:#4b3b68;
 
   --text:rgba(255,255,255,.88);     /* 12.97:1 on --surface */
   --text-2:rgba(255,255,255,.60);   /*  6.68:1 on --surface */
   --text-3:rgba(255,255,255,.48);   /*  4.81:1 on --surface */
 
-  --accent:#1bbf9f;
-  --accent-strong:#1bbf9f;          /* 7.70:1 behind --on-accent; no lift needed */
-  --accent-weak:rgba(27,191,159,.14);
-  --on-accent:#071a16;
+  --accent:#a78bfa;
+  --accent-strong:#a78bfa;
+  --accent-weak:rgba(167,139,250,.16);
+  --on-accent:#120b22;
 
   /* Dark steps of the same reserved scale. Contrast as TEXT on --surface:
      ok 8.44  warn 7.82  error 5.81  info 6.76  off 5.29 */
@@ -190,20 +190,20 @@ body.dark {
  * ------------------------------------------------------------------ */
 
 html[data-theme='ultra-dark'] body.dark {
-  --bg:#21242a;
-  --surface:#0c0e12;
-  --surface-2:#222327;
-  --border:#32353b;
-  --border-strong:#505663;
+  --bg:#08060d;
+  --surface:#130f1c;
+  --surface-2:#1e172c;
+  --border:#312645;
+  --border-strong:#4a3a66;
 
   --text:rgba(255,255,255,.85);
   --text-2:rgba(255,255,255,.58);
   --text-3:rgba(255,255,255,.48);   /* 5.02:1 on --surface */
 
-  --accent:#59cbac;
-  --accent-strong:#59cbac;
-  --accent-weak:rgba(89,203,172,.14);
-  --on-accent:#06140f;
+  --accent:#c4b5fd;
+  --accent-strong:#c4b5fd;
+  --accent-weak:rgba(196,181,253,.16);
+  --on-accent:#0e0818;
 
   --ok:#59cbac;
   --info:#3c89e8;
@@ -284,3 +284,8 @@ html[data-theme-animations='off'] {
  * Do it per page as each one is recomposed, so every visual change lands
  * with a page that was actually looked at.
  * ------------------------------------------------------------------ */
+
+/* 航海家：侧栏 Telegram 客服入口 */
+.bo-rail-tg{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:8px 6px;border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-2);text-decoration:none;font-size:var(--fs-sm);transition:color var(--dur-fast),border-color var(--dur-fast);}
+.bo-rail-tg:hover{color:var(--accent);border-color:var(--accent);}
+.bo-rail--collapsed .bo-rail-tg span{display:none;}
