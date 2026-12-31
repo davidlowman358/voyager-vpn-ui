@@ -25,13 +25,13 @@
       <div class="bo-cf-who">[[ dbInbound.remark || 'New inbound' ]]</div>
       <div class="bo-cf-sub">
         <template v-if="isEdit">[[ ProtocolLabels[inbound.protocol] || inbound.protocol ]]</template>
-        <template v-else>Not created yet. This is what you are typing.</template>
+        <template v-else>尚未创建，以下为当前输入预览。</template>
       </div>
       <!-- The value wraps instead of truncating. A protocol row is 168px wide once
            the rail's padding is taken out, which "OpenConnect (cisco)" does not fit,
            and an ellipsis there hides the one thing the row exists to report. -->
       <div class="bo-cf-kv">
-        <span>Protocol</span>
+        <span>协议</span>
         <b class="bo-if-wrap">[[ ProtocolLabels[inbound.protocol] || inbound.protocol ]]</b>
       </div>
       <!-- Wraps rather than truncating, same reasoning as Protocol above: an OpenVPN
@@ -39,15 +39,15 @@
            the 168px a rail row leaves, and .bo-cf-ell would ellipsis away the second
            half - hiding one of the two ports this row exists to report. -->
       <div class="bo-cf-kv">
-        <span>Listens on</span>
+        <span>监听地址</span>
         <b class="bo-if-wrap">[[ listensOn ]]</b>
       </div>
       <div class="bo-cf-kv" v-if="isEdit">
-        <span>Accounts</span>
+        <span>账号</span>
         <b>[[ dbInbound.clientStats ? dbInbound.clientStats.length : 0 ]]</b>
       </div>
       <div class="bo-cf-kv" v-if="isEdit">
-        <span>Moved</span>
+        <span>已迁移</span>
         <b>[[ SizeFormatter.sizeFormat((dbInbound.up || 0) + (dbInbound.down || 0)) ]]</b>
       </div>
     </div>
@@ -77,8 +77,8 @@
 
     <!-- ============================ Identity ============================ -->
     <div class="bo-if-sec" data-sec="identity" v-show="inModal.section === 'identity'">
-      <h4 class="bo-if-h">Identity</h4>
-      <p class="bo-if-d">What this inbound is called and where it listens.</p>
+      <h4 class="bo-if-h">标识</h4>
+      <p class="bo-if-d">此入站的名称及监听地址。</p>
       <a-form
           :colon="false"
           :label-col="{ md: {span:8} }"
@@ -128,7 +128,7 @@
                               IKE port (UDP), standard 500. Custom clients can use a
                               different port; each inbound may use its own.
                           </template>
-                          Port
+                          端口
                           <a-icon type="question-circle"></a-icon>
                       </a-tooltip>
                   </template>
@@ -146,7 +146,7 @@
                               NAT-Traversal port (UDP), standard 4500. Used once a NAT is
                               detected between client and server.
                           </template>
-                          NAT-T Port
+                          NAT-T 端口
                           <a-icon type="question-circle"></a-icon>
                       </a-tooltip>
                   </template>
@@ -170,12 +170,12 @@
           >
               <template slot="label">
                   <a-tooltip v-if="inbound.protocol === 'l2tp'">
-                      <template slot="title">Most clients use port 1701</template>
+                      <template slot="title">大多数客户端使用 1701 端口</template>
                       {{ i18n "pages.inbounds.port" }}
                       <a-icon type="question-circle"></a-icon>
                   </a-tooltip>
                   <a-tooltip v-else-if="inbound.protocol === 'pptp'">
-                      <template slot="title">Most clients use port 1723</template>
+                      <template slot="title">大多数客户端使用 1723 端口</template>
                       {{ i18n "pages.inbounds.port" }}
                       <a-icon type="question-circle"></a-icon>
                   </a-tooltip>
@@ -237,7 +237,7 @@
                               same port number. Off (default): they share one port. On:
                               give TCP its own port.
                           </template>
-                          Separate Ports
+                          分离端口
                           <a-icon type="question-circle"></a-icon>
                       </a-tooltip>
                   </template>
@@ -263,7 +263,7 @@
                           placeholder="1194"
                           :style="{ width: '90px' }"
                       ></a-input>
-                      <span v-else :style="{ color: '#888' }">Disabled</span>
+                      <span v-else :style="{ color: '#888' }">已禁用</span>
                   </a-space>
               </a-form-item>
               <a-form-item
@@ -286,7 +286,7 @@
                           placeholder="1194"
                           :style="{ width: '90px' }"
                       ></a-input>
-                      <span v-else :style="{ color: '#888' }">Disabled</span>
+                      <span v-else :style="{ color: '#888' }">已禁用</span>
                   </a-space>
               </a-form-item>
           </template>
@@ -295,8 +295,8 @@
 
     <!-- ======================== Protocol settings ======================== -->
     <div class="bo-if-sec" data-sec="proto" v-show="inModal.section === 'proto'">
-      <h4 class="bo-if-h">Settings</h4>
-      <p class="bo-if-d">Options that exist only on [[ ProtocolLabels[inbound.protocol] || inbound.protocol ]].</p>
+      <h4 class="bo-if-h">设置</h4>
+      <p class="bo-if-d">仅适用于 [[ ProtocolLabels[inbound.protocol] || inbound.protocol ]] 的选项。</p>
 
       <template v-if="inbound.protocol === Protocols.VMESS">{{template "form/vmess"}}</template>
       <template v-if="inbound.protocol === Protocols.VLESS">{{template "form/vless"}}</template>
@@ -326,8 +326,8 @@
 
     <!-- =========================== Transport ============================ -->
     <div class="bo-if-sec" data-sec="transport" v-show="inModal.section === 'transport'">
-      <h4 class="bo-if-h">Transport</h4>
-      <p class="bo-if-d">How the bytes move, plus the socket options and final mask that ride with it.</p>
+      <h4 class="bo-if-h">传输</h4>
+      <p class="bo-if-d">数据传输方式，以及配套的套接字选项和最终伪装。</p>
       <template v-if="inbound.canEnableStream()">
         {{template "form/streamSettings"}}
       </template>
@@ -335,10 +335,10 @@
 
     <!-- ============================ Security ============================ -->
     <div class="bo-if-sec" data-sec="security" v-show="inModal.section === 'security'">
-      <h4 class="bo-if-h">Security</h4>
+      <h4 class="bo-if-h">安全</h4>
       <p class="bo-if-d">
-        <template v-if="inbound.canEnableTls()">TLS, REALITY and the certificate this inbound presents.</template>
-        <template v-else>The certificate and secrets this protocol authenticates with.</template>
+        <template v-if="inbound.canEnableTls()">TLS、REALITY 及此入站使用的证书。</template>
+        <template v-else>此协议用于认证的证书与密钥。</template>
       </p>
       <template v-if="inbound.canEnableTls()">
         {{template "form/tlsSettings"}}
@@ -359,8 +359,8 @@
 
     <!-- ============================ Network ============================= -->
     <div class="bo-if-sec" data-sec="network" v-show="inModal.section === 'network'">
-      <h4 class="bo-if-h">Network</h4>
-      <p class="bo-if-d">The addresses and resolvers this inbound hands its clients.</p>
+      <h4 class="bo-if-h">网络</h4>
+      <p class="bo-if-d">此入站下发给客户端的地址与解析器。</p>
       <template v-if="inbound.protocol === Protocols.OPENVPN">{{template "form/openvpn/network"}}</template>
       <template v-if="inbound.protocol === Protocols.OPENCONNECT">{{template "form/openconnect/network"}}</template>
       <template v-if="inbound.protocol === Protocols.SSTP">{{template "form/sstp/network"}}</template>
@@ -374,8 +374,8 @@
 
     <!-- ========================= Access limits ========================== -->
     <div class="bo-if-sec" data-sec="access" v-show="inModal.section === 'access'">
-      <h4 class="bo-if-h">Access limits</h4>
-      <p class="bo-if-d">How many devices or addresses one account may hold here, and what happens at the cap.</p>
+      <h4 class="bo-if-h">访问限制</h4>
+      <p class="bo-if-d">单个账号在此入站可占用的设备数或地址数，以及达到上限后的处理方式。</p>
 
       <!--
         IP Limit and the strategy that qualifies it: how many client source addresses one
@@ -419,7 +419,7 @@
                           behind one NAT share one IP and count as one, so this caps
                           addresses, not devices.
                       </template>
-                      IP Limit
+                      IP 限制
                       <a-icon type="question-circle"></a-icon>
                   </a-tooltip>
               </template>
@@ -442,7 +442,7 @@
                           account's oldest IP (all of its connections). Applies to every
                           account on this inbound.
                       </template>
-                      IP Limit Strategy
+                      IP 超限策略
                       <a-icon type="question-circle"></a-icon>
                   </a-tooltip>
               </template>
@@ -450,8 +450,8 @@
                   v-model="dbInbound.ipLimitStrategy"
                   button-style="solid"
               >
-                  <a-radio-button value="accept">Accept</a-radio-button>
-                  <a-radio-button value="reject">Reject</a-radio-button>
+                  <a-radio-button value="accept">接受</a-radio-button>
+                  <a-radio-button value="reject">拒绝</a-radio-button>
               </a-radio-group>
           </a-form-item>
       </a-form>
@@ -471,8 +471,8 @@
 
     <!-- ============================= Quota ============================== -->
     <div class="bo-if-sec" data-sec="quota" v-show="inModal.section === 'quota'">
-      <h4 class="bo-if-h">Quota and billing</h4>
-      <p class="bo-if-d">Stored on the inbound row, and the same on every protocol.</p>
+      <h4 class="bo-if-h">配额与计费</h4>
+      <p class="bo-if-d">保存在入站记录中，所有协议通用。</p>
       <a-form
           :colon="false"
           :label-col="{ md: {span:8} }"
@@ -737,8 +737,8 @@
 
     <!-- ========================= External Proxy ========================= -->
     <div class="bo-if-sec" data-sec="reach" v-show="inModal.section === 'reach'">
-      <h4 class="bo-if-h">External Proxy</h4>
-      <p class="bo-if-d">Advertise a different host or port to clients than the one this listens on.</p>
+      <h4 class="bo-if-h">外部代理</h4>
+      <p class="bo-if-d">向客户端公布与监听地址不同的主机或端口。</p>
       <template v-if="inbound.canEnableStream()">
         {{template "form/externalProxy" }}
       </template>
@@ -756,8 +756,8 @@
 
     <!-- ============================ Sniffing ============================ -->
     <div class="bo-if-sec" data-sec="sniff" v-show="inModal.section === 'sniff'">
-      <h4 class="bo-if-h">Sniffing</h4>
-      <p class="bo-if-d">What the core reads out of a connection to route it.</p>
+      <h4 class="bo-if-h">流量嗅探</h4>
+      <p class="bo-if-d">内核从连接中读取哪些信息用于路由。</p>
       {{template "form/sniffing"}}
     </div>
 
