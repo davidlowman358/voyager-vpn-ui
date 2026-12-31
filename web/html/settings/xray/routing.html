@@ -43,8 +43,8 @@
         <template slot="inbound" slot-scope="text, rule, index">
             <a-popover :overlay-class-name="themeSwitcher.currentTheme">
                 <template slot="content">
-                    <p v-if="rule.inboundTag">Inbound Tag: [[ rule.inboundTag ]]</p>
-                    <p v-if="rule.user">User email: [[ rule.user ]]</p>
+                    <p v-if="rule.inboundTag">入站标识：[[ rule.inboundTag ]]</p>
+                    <p v-if="rule.user">用户邮箱：[[ rule.user ]]</p>
                 </template>
                 [[ [rule.inboundTag,rule.user].join('\n') ]]
             </a-popover>
@@ -52,7 +52,7 @@
         <template slot="outbound" slot-scope="text, rule, index">
             <a-popover :overlay-class-name="themeSwitcher.currentTheme">
                 <template slot="content">
-                    <p v-if="rule.outboundTag">Outbound Tag: [[ rule.outboundTag ]]</p>
+                    <p v-if="rule.outboundTag">出站标识：[[ rule.outboundTag ]]</p>
                 </template>
                 [[ rule.outboundTag ]]
             </a-popover>
@@ -60,7 +60,7 @@
         <template slot="balancer" slot-scope="text, rule, index">
             <a-popover :overlay-class-name="themeSwitcher.currentTheme">
                 <template slot="content">
-                    <p v-if="rule.balancerTag">Balancer Tag: [[ rule.balancerTag ]]</p>
+                    <p v-if="rule.balancerTag">负载均衡标识：[[ rule.balancerTag ]]</p>
                 </template>
                 [[ rule.balancerTag ]]
             </a-popover>
@@ -72,27 +72,27 @@
                 <template slot="content">
                     <table cellpadding="2" :style="{ maxWidth: '300px' }">
                         <tr v-if="rule.sourceIP">
-                            <td>Source IP</td>
+                            <td>源 IP</td>
                             <td><a-tag color="blue" v-for="r in rule.sourceIP.split(',')">[[ r ]]</a-tag></td>
                         </tr>
                         <tr v-if="rule.sourcePort">
-                            <td>Source Port</td>
+                            <td>源端口</td>
                             <td><a-tag color="green" v-for="r in rule.sourcePort.split(',')">[[ r ]]</a-tag></td>
                         </tr>
                         <tr v-if="rule.vlessRoute">
-                            <td>VLESS Route</td>
+                            <td>VLESS 路由</td>
                             <td><a-tag color="geekblue" v-for="r in rule.vlessRoute.split(',')">[[ r ]]</a-tag></td>
                         </tr>
                         <tr v-if="rule.network">
-                            <td>Network</td>
+                            <td>网络</td>
                             <td><a-tag color="blue" v-for="r in rule.network.split(',')">[[ r ]]</a-tag></td>
                         </tr>
                         <tr v-if="rule.protocol">
-                            <td>Protocol</td>
+                            <td>协议</td>
                             <td><a-tag color="green" v-for="r in rule.protocol.split(',')">[[ r ]]</a-tag></td>
                         </tr>
                         <tr v-if="rule.attrs">
-                            <td>Attrs</td>
+                            <td>属性</td>
                             <td><a-tag color="blue" v-for="r in rule.attrs.split(',')">[[ r ]]</a-tag></td>
                         </tr>
                         <tr v-if="rule.ip">
@@ -100,15 +100,15 @@
                             <td><a-tag color="green" v-for="r in rule.ip.split(',')">[[ r ]]</a-tag></td>
                         </tr>
                         <tr v-if="rule.domain">
-                            <td>Domain</td>
+                            <td>域名</td>
                             <td><a-tag color="blue" v-for="r in rule.domain.split(',')">[[ r ]]</a-tag></td>
                         </tr>
                         <tr v-if="rule.port">
-                            <td>Port</td>
+                            <td>端口</td>
                             <td><a-tag color="green" v-for="r in rule.port.split(',')">[[ r ]]</a-tag></td>
                         </tr>
                         <tr v-if="rule.balancerTag">
-                            <td>Balancer Tag</td>
+                            <td>负载均衡标识</td>
                             <td><a-tag color="blue">[[ rule.balancerTag ]]</a-tag></td>
                         </tr>
                     </table>
