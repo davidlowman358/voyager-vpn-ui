@@ -8,19 +8,19 @@
     <template v-else>
         <table :style="{ margin: '5px 0', width: '100%' }">
             <tr class="client-table-odd-row">
-                <td>Access Token</td>
+                <td>访问令牌</td>
                 <td>[[ warpModal.warpData.access_token ]]</td>
             </tr>
             <tr>
-                <td>Device ID</td>
+                <td>设备 ID</td>
                 <td>[[ warpModal.warpData.device_id ]]</td>
             </tr>
             <tr class="client-table-odd-row">
-                <td>License Key</td>
+                <td>授权密钥</td>
                 <td>[[ warpModal.warpData.license_key ]]</td>
             </tr>
             <tr>
-                <td>Private Key</td>
+                <td>私钥</td>
                 <td>[[ warpModal.warpData.private_key ]]</td>
             </tr>
         </table>
@@ -43,24 +43,24 @@
         <template v-if="!ObjectUtil.isEmpty(warpModal.warpConfig)">
             <table :style="{ width: '100%' }">
                 <tr class="client-table-odd-row">
-                    <td>Device Name</td>
+                    <td>设备名称</td>
                     <td>[[ warpModal.warpConfig.name ]]</td>
                 </tr>
                 <tr>
-                    <td>Device Model</td>
+                    <td>设备型号</td>
                     <td>[[ warpModal.warpConfig.model ]]</td>
                 </tr>
                 <tr class="client-table-odd-row">
-                    <td>Device Enabled</td>
+                    <td>设备已启用</td>
                     <td>[[ warpModal.warpConfig.enabled ]]</td>
                 </tr>
                 <template v-if="!ObjectUtil.isEmpty(warpModal.warpConfig.account)">
                     <tr>
-                        <td>Account Type</td>
+                        <td>账号类型</td>
                         <td>[[ warpModal.warpConfig.account.account_type ]]</td>
                     </tr>
                     <tr class="client-table-odd-row">
-                        <td>Role</td>
+                        <td>角色</td>
                         <td>[[ warpModal.warpConfig.account.role ]]</td>
                     </tr>
                     <tr>
@@ -68,11 +68,11 @@
                         <td>[[ SizeFormatter.sizeFormat(warpModal.warpConfig.account.premium_data) ]]</td>
                     </tr>
                     <tr class="client-table-odd-row">
-                        <td>Quota</td>
+                        <td>配额</td>
                         <td>[[ SizeFormatter.sizeFormat(warpModal.warpConfig.account.quota) ]]</td>
                     </tr>
                     <tr v-if="!ObjectUtil.isEmpty(warpModal.warpConfig.account.usage)">
-                        <td>Usage</td>
+                        <td>用量</td>
                         <td>[[ SizeFormatter.sizeFormat(warpModal.warpConfig.account.usage) ]]</td>
                     </tr>
                 </template>
