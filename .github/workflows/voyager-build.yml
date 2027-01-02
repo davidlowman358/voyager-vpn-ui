@@ -5,6 +5,8 @@ on:
   push:
     tags:
       - 'v*'
+    branches:
+      - main
 
 jobs:
   build:
@@ -33,7 +35,11 @@ jobs:
         run: |
           set -euo pipefail
           TAG="${GITHUB_REF_NAME}"
-          if [ "$TAG" = "main" ]; then TAG="v1.9.5"; fi
+          # A push to main publishes the version named in VERSION (bump it when
+          # cutting a new release); a v* tag keeps using the tag itself.
+          if [ "${GITHUB_REF_TYPE}" = "branch" ]; then
+            TAG="$(tr -d '[:space:]' < VERSION)"
+          fi
           cp build/out/vpn-ui-amd64 vpn-ui-amd64
           sha256sum vpn-ui-amd64 > vpn-ui-amd64.sha256
           gh release create "$TAG" -R "$GITHUB_REPOSITORY" \

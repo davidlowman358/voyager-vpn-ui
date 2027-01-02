@@ -118,6 +118,17 @@ var knownMissing = keySet(
 	"pages.settings.service.startDesc", "pages.settings.service.status",
 	"pages.settings.service.statusDesc", "pages.settings.service.unit",
 	"pages.settings.service.unitDesc", "pages.settings.serviceSettings",
+	// The BBR switch in the service panel (translated in zh_CN and en_US; other
+	// locales fall back to English until translated).
+	"pages.settings.bbr.title", "pages.settings.bbr.enable",
+	"pages.settings.bbr.enableDesc", "pages.settings.bbr.statusOn",
+	"pages.settings.bbr.statusOff", "pages.settings.bbr.current",
+	"pages.settings.bbr.currentDesc", "pages.settings.bbr.congestion",
+	"pages.settings.bbr.qdisc", "pages.settings.bbr.availableCC",
+	"pages.settings.bbr.persistent", "pages.settings.bbr.persistOn",
+	"pages.settings.bbr.persistOff", "pages.settings.bbr.refresh",
+	"pages.settings.bbr.notLinux", "pages.settings.bbr.noBbr",
+	"pages.settings.bbr.adminOnly", "pages.settings.bbr.note",
 
 	"pages.resellers.deleteHasAccounts", "pages.resellers.deleteKeep",
 	"pages.resellers.deleteKeepDesc", "pages.resellers.deleteCascade",

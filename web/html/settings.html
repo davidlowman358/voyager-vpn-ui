@@ -220,6 +220,22 @@
       serviceLogLoading: false,
       serviceLogAuto: false,
       serviceLogTimer: null,
+      // Host TCP congestion-control state for the BBR panel (settings/panel/service.html).
+      // Loaded from /panel/setting/bbr; a toggle posts and replaces it from the reply.
+      bbr: {
+        loading: false,
+        saving: false,
+        state: {
+          available: null,
+          supported: false,
+          enabled: false,
+          persistent: false,
+          congestion: '',
+          qdisc: '',
+          availableCC: '',
+          canManage: false,
+        },
+      },
       // The SSL certificate manager's whole client state. One object so the
       // panel's dozen fields do not spread across the page's data block, and so
       // a reset is one assignment.
@@ -454,6 +470,26 @@
         if (msg && msg.success) {
           await this.loadServiceState();
           await this.loadServiceLog();
+        }
+      },
+      async loadBbrState() {
+        this.bbr.loading = true;
+        const msg = await HttpUtil.get("/panel/setting/bbr");
+        this.bbr.loading = false;
+        if (msg && msg.success && msg.obj) {
+          this.bbr.state = msg.obj;
+        }
+      },
+      async toggleBbr(checked) {
+        if (this.bbr.saving) return;
+        this.bbr.saving = true;
+        const msg = await HttpUtil.post("/panel/setting/bbr", { enable: !!checked });
+        this.bbr.saving = false;
+        if (msg && msg.success && msg.obj) {
+          this.bbr.state = msg.obj;
+        } else {
+          // Keep the switch honest when the server refused or the call failed.
+          await this.loadBbrState();
         }
       },
       // ---------------------------------------------------------------------
@@ -1535,6 +1571,7 @@
       await this.loadInboundTags();
       await this.loadServiceState();
       await this.loadServiceLog();
+      await this.loadBbrState();
       await this.loadSslStatus();
       // An operation started before this page load is still going server-side, so
       // pick its progress back up rather than showing an idle one. The poll refills

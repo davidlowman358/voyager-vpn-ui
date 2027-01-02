@@ -28,6 +28,7 @@ type SettingController struct {
 	panelService   service.PanelService
 	systemdService service.SystemdService
 	sslService     service.SSLService
+	bbrService     service.BBRService
 }
 
 // NewSettingController creates a new SettingController and initializes its routes.
@@ -74,6 +75,12 @@ func (a *SettingController) initRouter(g *gin.RouterGroup) {
 	// Writes a systemd unit as root: escalation-class, so no permission bit stands
 	// in for it.
 	g.POST("/service", requireSuperAdmin(), a.saveService)
+
+	// TCP BBR (+ fq) switch. Reading is part of the settings panel; toggling
+	// rewrites sysctl as root, so it carries the same super-admin gate as the
+	// service unit writer above.
+	g.GET("/bbr", a.bbrState)
+	g.POST("/bbr", requireSuperAdmin(), a.setBbr)
 
 	// The SSL certificate manager. Reading rides the PermPanelSettings gate above;
 	// every route that ACTS carries requireSuperAdmin() inline, for the same reason
@@ -127,6 +134,36 @@ func (a *SettingController) saveService(c *gin.Context) {
 	}
 	err := a.systemdService.SaveService(req)
 	jsonMsg(c, I18nWeb(c, "pages.settings.toasts.modifySettings"), err)
+}
+
+// bbrState reports the host's TCP congestion-control (BBR) configuration.
+func (a *SettingController) bbrState(c *gin.Context) {
+	state := a.bbrService.State()
+	if user := session.GetLoginUser(c); user != nil {
+		state.CanManage = user.IsSuperAdmin
+	}
+	jsonObj(c, state, nil)
+}
+
+// setBbr turns TCP BBR (+ fq) on or off for the whole host. It rewrites sysctl
+// state as root, so the route carries the same super-admin gate as saveService.
+func (a *SettingController) setBbr(c *gin.Context) {
+	var form struct {
+		Enable bool `json:"enable" form:"enable"`
+	}
+	if err := c.ShouldBind(&form); err != nil {
+		jsonMsg(c, I18nWeb(c, "pages.settings.toasts.modifySettings"), err)
+		return
+	}
+	if err := a.bbrService.Set(form.Enable); err != nil {
+		jsonMsg(c, I18nWeb(c, "pages.settings.toasts.modifySettings"), err)
+		return
+	}
+	state := a.bbrService.State()
+	if user := session.GetLoginUser(c); user != nil {
+		state.CanManage = user.IsSuperAdmin
+	}
+	jsonMsgObj(c, I18nWeb(c, "pages.settings.toasts.modifySettings"), state, nil)
 }
 
 // getAllSetting retrieves all current settings.

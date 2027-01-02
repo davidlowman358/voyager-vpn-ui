@@ -101,5 +101,53 @@
             </div>
         </div>
     </a-collapse-panel>
+
+    <a-collapse-panel key="2" header='{{ i18n "pages.settings.bbr.title" }}'>
+        <a-alert v-if="bbr.state.available === false" type="warning" show-icon banner
+            message='{{ i18n "pages.settings.bbr.notLinux" }}' :style="{ marginBottom: '16px' }"></a-alert>
+        <a-alert v-else-if="bbr.state.available === true && !bbr.state.supported" type="warning" show-icon banner
+            message='{{ i18n "pages.settings.bbr.noBbr" }}' :style="{ marginBottom: '16px' }"></a-alert>
+        <a-alert v-if="bbr.state.available === true && !bbr.state.canManage" type="info" show-icon banner
+            message='{{ i18n "pages.settings.bbr.adminOnly" }}' :style="{ marginBottom: '16px' }"></a-alert>
+
+        <a-setting-list-item paddings="small">
+            <template #title>{{ i18n "pages.settings.bbr.enable" }}</template>
+            <template #description>{{ i18n "pages.settings.bbr.enableDesc" }}</template>
+            <template #control>
+                <a-space wrap>
+                    <a-switch :checked="bbr.state.enabled" :loading="bbr.saving"
+                        :disabled="bbr.state.available !== true || !bbr.state.supported || !bbr.state.canManage"
+                        @change="toggleBbr"></a-switch>
+                    <a-tag :color="bbr.state.enabled ? 'green' : ''">
+                        <template v-if="bbr.state.enabled">{{ i18n "pages.settings.bbr.statusOn" }}</template>
+                        <template v-else>{{ i18n "pages.settings.bbr.statusOff" }}</template>
+                    </a-tag>
+                    <a-button size="small" :loading="bbr.loading" @click="loadBbrState">
+                        <a-icon type="reload"></a-icon>{{ i18n "pages.settings.bbr.refresh" }}
+                    </a-button>
+                </a-space>
+            </template>
+        </a-setting-list-item>
+
+        <a-setting-list-item paddings="small">
+            <template #title>{{ i18n "pages.settings.bbr.current" }}</template>
+            <template #description>{{ i18n "pages.settings.bbr.currentDesc" }}</template>
+            <template #control>
+                <a-space wrap>
+                    <a-tag>{{ i18n "pages.settings.bbr.congestion" }}: [[ bbr.state.congestion || '-' ]]</a-tag>
+                    <a-tag>{{ i18n "pages.settings.bbr.qdisc" }}: [[ bbr.state.qdisc || '-' ]]</a-tag>
+                    <a-tag>{{ i18n "pages.settings.bbr.availableCC" }}: [[ bbr.state.availableCC || '-' ]]</a-tag>
+                    <a-tag :color="bbr.state.persistent ? 'green' : 'orange'">
+                        {{ i18n "pages.settings.bbr.persistent" }}:
+                        <template v-if="bbr.state.persistent">{{ i18n "pages.settings.bbr.persistOn" }}</template>
+                        <template v-else>{{ i18n "pages.settings.bbr.persistOff" }}</template>
+                    </a-tag>
+                </a-space>
+            </template>
+        </a-setting-list-item>
+
+        <a-alert type="info" show-icon :message='{{ i18n "pages.settings.bbr.note" }}'
+            :style="{ margin: '4px 20px 16px' }"></a-alert>
+    </a-collapse-panel>
 </a-collapse>
 {{end}}
