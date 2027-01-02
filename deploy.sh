@@ -53,6 +53,52 @@ warn() { printf '%swarning:%s %s\n' "$B$YELLOW" "$R" "$*" >&2; }
 die()  { printf '%serror:%s %s\n'   "$B$RED" "$R" "$*" >&2; exit 1; }
 hr()   { printf '%s%s%s\n' "$D" "$(printf '%.0s-' {1..60})" "$R"; }
 
+# Enable TCP BBR (fq + bbr) on this host. BBR is a kernel TCP congestion-control
+# algorithm, so it governs every TCP socket on the machine (Xray TCP inbounds,
+# the panel web UI, SSH) while UDP/QUIC protocols (Hysteria2, TUIC, WireGuard)
+# keep their own congestion control and are unaffected. Best-effort: a kernel
+# without BBR never fails a deploy. Set ENABLE_BBR=0 to skip.
+enable_bbr() {
+    if [[ "${ENABLE_BBR:-1}" == "0" ]]; then
+        act "BBR skipped (ENABLE_BBR=0)"
+        return 0
+    fi
+    if [[ "$(uname -s)" != "Linux" ]] || [[ "${EUID:-$(id -u)}" -ne 0 ]]; then
+        warn "BBR needs Linux + root — skipping"
+        return 0
+    fi
+    if ! command -v sysctl >/dev/null 2>&1; then
+        warn "sysctl not found — skipping BBR"
+        return 0
+    fi
+    msg "Enabling TCP BBR congestion control"
+    modprobe tcp_bbr 2>/dev/null || true
+    if ! grep -qw bbr /proc/sys/net/ipv4/tcp_available_congestion_control 2>/dev/null; then
+        warn "this kernel does not offer the bbr module — skipping"
+        return 0
+    fi
+    local cur_qdisc cur_cc
+    cur_qdisc="$(sysctl -n net.core.default_qdisc 2>/dev/null || true)"
+    cur_cc="$(sysctl -n net.ipv4.tcp_congestion_control 2>/dev/null || true)"
+    if [[ "$cur_cc" == "bbr" && "$cur_qdisc" =~ ^(fq|cake)$ ]]; then
+        ok "BBR already enabled (default_qdisc=${cur_qdisc}, tcp_congestion_control=bbr)"
+        return 0
+    fi
+    mkdir -p /etc/sysctl.d 2>/dev/null || true
+    if ! printf 'net.core.default_qdisc=fq\nnet.ipv4.tcp_congestion_control=bbr\n' > /etc/sysctl.d/99-voyager-bbr.conf 2>/dev/null; then
+        warn "cannot write /etc/sysctl.d/99-voyager-bbr.conf — skipping BBR"
+        return 0
+    fi
+    sysctl -p /etc/sysctl.d/99-voyager-bbr.conf >/dev/null 2>&1 || true
+    cur_qdisc="$(sysctl -n net.core.default_qdisc 2>/dev/null || true)"
+    cur_cc="$(sysctl -n net.ipv4.tcp_congestion_control 2>/dev/null || true)"
+    if [[ "$cur_cc" == "bbr" && "$cur_qdisc" =~ ^(fq|cake)$ ]]; then
+        ok "BBR enabled (default_qdisc=${cur_qdisc}, tcp_congestion_control=bbr)"
+    else
+        warn "could not apply BBR (qdisc=${cur_qdisc:-?}, cc=${cur_cc:-?}); continuing"
+    fi
+}
+
 # Byte counts the way a human reads them (one decimal from KB up). Shared by the
 # live download line and its final summary, so the two can never disagree about
 # units. Integer-only maths: no awk/bc dependency for something this small.
@@ -533,6 +579,8 @@ if systemctl is-active --quiet "$unit"; then
 else
     die "${unit} failed to start — inspect with: journalctl -u ${unit} -e"
 fi
+
+enable_bbr || true
 
 # Done
 hr
